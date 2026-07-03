@@ -226,3 +226,24 @@ commands and observed results, not projected metrics.
 - Limitations: handoffs are in-memory in required keyless mode and are not sent externally.
 - Rollback: remove the handoff router/service and optional chat field; ticket behavior remains.
 - Commit readiness: ready.
+
+## 2026-07-03 — Full-Stack Handoff and Evidence UI
+
+- Goal: expose the working handoff queue and richer retrieval evidence in the existing React app.
+- Files changed by UI ticket: app shell, chat console, handoff panel, API client/types, styles,
+  HTML title, package metadata, lockfile identity, and zero-dependency build-smoke test.
+- Behavior added: DocDock branding, clinic starter question, handoff identifiers, section and
+  embedding metadata, refreshable handoff cards, unsent draft labeling, and valid review/resolve
+  controls.
+- Dependency decision: no dependency was added. Node's built-in test runner inspects the actual
+  production bundle for required workflow labels and handoff endpoint wiring.
+- Initial failure: `node --test tests/*.test.mjs` did not expand the glob on Windows. The script
+  now passes the test directory to Node.
+- Final checks:
+  - `npm --prefix frontend run build` — passed.
+  - `npm --prefix frontend test` — passed, one build-smoke test.
+  - `git diff --check` — passed.
+- Limitations: the build-smoke test verifies bundled workflow wiring, while backend integration
+  tests remain the behavioral evidence for transitions and safety.
+- Rollback: remove the handoff panel and client methods, then restore the previous app title.
+- Commit readiness: ready. The ten frontend files are committed separately from this log entry.
