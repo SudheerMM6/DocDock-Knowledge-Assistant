@@ -64,3 +64,19 @@ commands and observed results, not projected metrics.
 - Scope: Phase A/keyless MVP; no product runtime behavior changed in the baseline commit.
 - Next phase: create `HEAD`, switch to `docdock-flagship-mvp`, commit the narrow verifier fix,
   then migrate the runtime corpus and product identity in tested slices.
+
+## 2026-07-03 — Synthetic Clinic Corpus Ticket
+
+- Goal: add the DocDock clinic source set without changing the running prototype yet.
+- Files changed: seven files in `data/clinic_docs/`, one corpus manifest, and this progress entry.
+- Behavior added: five canonical seed candidates and two non-canonical evaluation-only fixtures.
+- Tests/checks:
+  - Manifest parsed and referenced all seven files — passed.
+  - Seed classification asserted five canonical and two evaluation-only files — passed.
+  - Every Markdown fixture contained an explicit synthetic label — passed.
+  - Email, phone, and street-address pattern scan — passed with no matches.
+  - Existing backend suite — passed, 23 tests with two existing deprecation warnings.
+  - `git diff --check` — passed.
+- Limitations: runtime seeding still uses the old support corpus until the next ticket.
+- Rollback: remove `data/clinic_docs/`; no application state or contract depends on it yet.
+- Commit readiness: ready.

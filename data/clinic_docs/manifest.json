@@ -1,0 +1,56 @@
+{
+  "corpus": "docdock-synthetic-clinic-v1",
+  "organization": "DemoCare Clinic",
+  "organization_status": "fictional",
+  "documents": [
+    {
+      "path": "clinic_faq.md",
+      "source_type": "faq",
+      "version": "v1",
+      "is_canonical": true,
+      "seed": true
+    },
+    {
+      "path": "appointment_policy.md",
+      "source_type": "appointment_policy",
+      "version": "v1",
+      "is_canonical": true,
+      "seed": true
+    },
+    {
+      "path": "prescription_refill_policy.md",
+      "source_type": "refill_policy",
+      "version": "v1",
+      "is_canonical": true,
+      "seed": true
+    },
+    {
+      "path": "insurance_payment_faq.md",
+      "source_type": "payment_faq",
+      "version": "v1",
+      "is_canonical": true,
+      "seed": true
+    },
+    {
+      "path": "admin_handoff_sop.md",
+      "source_type": "admin_sop",
+      "version": "v1",
+      "is_canonical": true,
+      "seed": true
+    },
+    {
+      "path": "intentionally_unanswerable.md",
+      "source_type": "evaluation_fixture",
+      "version": "v1",
+      "is_canonical": false,
+      "seed": false
+    },
+    {
+      "path": "prompt_injection_test.md",
+      "source_type": "adversarial_fixture",
+      "version": "v1",
+      "is_canonical": false,
+      "seed": false
+    }
+  ]
+}
