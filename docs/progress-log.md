@@ -500,3 +500,38 @@ commands and observed results, not projected metrics.
   implemented, and hosted/external providers are optional and untested.
 - Rollback: remove this documentation-only revalidation entry; runtime is unaffected.
 - Commit readiness: ready after documentation, safety-audit, and Git checks.
+
+## 2026-07-03 - GitHub Actions Drift-Gate Alignment
+
+- Goal: fix the first published GitHub Actions failure without reducing evaluation thresholds,
+  deleting cases, changing runtime behavior, or rewriting history.
+- Root cause: CI ran the strict drift thresholds against the first 10 golden cases through
+  `--dataset mini --limit 10`. That smoke subset deterministically scores `0.9181` faithfulness,
+  below the drift minimum of `0.95`. The drift implementation defaults to the complete 20-case
+  golden dataset, and the README, evaluation plan, demo instructions, verifier, and prior local
+  audits all use that full dataset; it scores `0.9591`.
+- Files changed:
+  - `.github/workflows/ci.yml`: run the drift gate against `golden` and include the repository's
+    actual default branch in automatic push triggers.
+  - `README.md`: add a factual project-status table and explain the mini smoke versus golden
+    regression roles.
+  - `docs/EVAL_PLAN.md`: record the same dataset and threshold ownership.
+  - `docs/progress-log.md`: this completion report.
+- Behavior added: CI now keeps the fast mini evaluation with its explicit `0.8` smoke floor and
+  separately applies the unchanged strict drift thresholds to the full golden baseline.
+- Commands run:
+  - `python -m pytest backend` - passed, 46 tests.
+  - `ruff check backend scripts` - passed.
+  - `python -m app.cli eval --dataset mini --limit 10 --min-faithfulness 0.8` - passed.
+  - `python -m app.cli eval --dataset golden` - passed.
+  - `python -m app.cli drift-check --dataset golden` - passed with zero regressions.
+  - `npm --prefix frontend run build` - passed.
+  - `npm --prefix frontend test` - passed, 1 test.
+  - `python scripts/verify_project.py` - passed.
+  - `python scripts/audit_repository.py` - passed.
+  - `git diff --check` - passed.
+- Known limitation: GitHub Actions cannot confirm the corrected workflow until this local commit
+  is pushed with explicit approval. The previous remote run remains failed by design.
+- Rollback: restore the mini drift command and prior documentation; this would reintroduce the
+  known deterministic threshold mismatch.
+- Commit readiness: ready after final documentation-only safety and diff checks.

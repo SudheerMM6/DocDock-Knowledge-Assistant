@@ -3,7 +3,7 @@ name: ci
 on:
   pull_request:
   push:
-    branches: [main, master]
+    branches: [main, master, docdock-flagship-mvp]
   schedule:
     - cron: "0 8 * * 1"
   workflow_dispatch:
@@ -32,10 +32,10 @@ jobs:
         run: |
           cd backend
           python -m app.cli eval --dataset mini --limit 10 --min-faithfulness 0.8
-      - name: Drift gate
+      - name: Golden drift gate
         run: |
           cd backend
-          python -m app.cli drift-check --dataset mini --limit 10
+          python -m app.cli drift-check --dataset golden
       - name: Dependency-light project verification
         run: |
           python scripts/verify_project.py

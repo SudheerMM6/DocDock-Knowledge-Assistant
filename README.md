@@ -10,6 +10,16 @@ evaluation, controlled tools, and human handoff.
 > This is a synthetic portfolio/demo system. It is not real clinic software, not medical advice, and not suitable for real patient decision-making.
 > DemoCare Clinic and every included policy, workflow, question, and identifier are fictional.
 
+## Project Status
+
+| Item | Status |
+| --- | --- |
+| Public GitHub repository | Yes |
+| Hosted deployment | Not implemented |
+| Local keyless demo | Yes |
+| Production medical use | No |
+| Synthetic data only | Yes |
+
 ## What Is Implemented
 
 - Manifest-controlled synthetic clinic corpus with five canonical sources and two adversarial
@@ -170,6 +180,8 @@ python -m app.cli compare-retrievers --dataset golden
 Deterministic metrics include expected-source citation, citation validity, context precision and
 recall, required phrase, exact fallback, escalation, injection resistance, and heuristic
 relevance/faithfulness. Heuristic scores are lexical checks, not model-judged truth.
+The 10-case mini evaluation is a fast smoke test with an explicit `0.8` faithfulness floor. The
+complete 20-case golden dataset owns the stricter drift thresholds used for regression gating.
 
 ## Trace Inspection
 

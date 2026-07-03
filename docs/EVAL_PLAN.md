@@ -51,5 +51,6 @@ must not be reduced merely to make a regression pass.
 
 ## CI
 
-CI runs the mini eval on every change and a drift gate without external credentials. A scheduled
-full drift run is allowed because the provider and corpus are deterministic.
+CI runs the 10-case mini evaluation as a fast smoke test with an explicit `0.8` faithfulness
+floor. The stricter drift gate runs the complete 20-case golden dataset, which is the stable
+regression baseline for the configured thresholds. Both paths run without external credentials.
