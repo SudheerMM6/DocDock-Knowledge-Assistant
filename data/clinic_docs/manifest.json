@@ -4,6 +4,14 @@
   "organization_status": "fictional",
   "documents": [
     {
+      "path": "about_docdock.md",
+      "source_owner": "docdock-demo",
+      "source_type": "demo_about",
+      "version": "v1",
+      "is_canonical": true,
+      "seed": true
+    },
+    {
       "path": "clinic_faq.md",
       "source_type": "faq",
       "version": "v1",

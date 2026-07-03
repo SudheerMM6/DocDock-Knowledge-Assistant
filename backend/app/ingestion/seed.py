@@ -26,7 +26,7 @@ def seed_sample_documents_if_empty() -> int:
             continue
         path = CLINIC_DOCS_DIR / entry["path"]
         metadata = SourceMetadata(
-            source_owner="democare-admin",
+            source_owner=entry.get("source_owner", "democare-admin"),
             source_type=entry["source_type"],
             version=entry["version"],
             effective_date="2026-01-01",

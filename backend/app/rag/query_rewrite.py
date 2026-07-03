@@ -1,6 +1,8 @@
-PROMPT_VERSION = "query_rewrite_v1"
+PROMPT_VERSION = "query_rewrite_v2"
 
 SYNONYMS = {
+    "docdock": ["knowledge assistant", "local-first", "synthetic clinic documents"],
+    "this app": ["docdock", "knowledge assistant", "synthetic clinic documents"],
     "appointment": ["appointment", "schedule", "visit"],
     "arrive": ["arrival", "check-in", "late"],
     "refill": ["refill", "renewal", "prescription"],

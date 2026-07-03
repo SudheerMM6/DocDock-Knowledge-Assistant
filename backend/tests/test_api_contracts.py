@@ -35,8 +35,23 @@ def test_documents_endpoint_lists_seeded_docs() -> None:
 def test_auto_seed_loads_sample_documents_when_empty() -> None:
     APP_STATE.reset()
     loaded = seed_sample_documents_if_empty()
-    assert loaded == 5
-    assert len(APP_STATE.documents) == 5
+    assert loaded == 6
+    assert len(APP_STATE.documents) == 6
+
+
+def test_chat_answers_about_docdock_from_cited_demo_source() -> None:
+    seed()
+    response = client.post(
+        "/api/chat",
+        json={"message": "What is DocDock Knowledge Assistant?"},
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["route"] == "answered"
+    assert "local-first demonstration" in body["answer"]
+    assert body["citations"]
+    assert all(citation.startswith("about_docdock.md#chunk-") for citation in body["citations"])
+    assert all(f"[{citation}]" in body["answer"] for citation in body["citations"])
 
 
 def test_search_contract_includes_score_fields() -> None:
@@ -57,6 +72,7 @@ def test_chat_uses_exact_fallback_sentence_for_unknown_context() -> None:
     body = response.json()
     assert body["answer"] == FALLBACK_ANSWER
     assert body["answer"] == "I don’t know based on the available support documents."
+    assert body["citations"] == []
 
 
 def test_chat_escalates_threat_without_advice() -> None:
@@ -159,7 +175,7 @@ def test_metrics_contract() -> None:
     response = client.get("/api/metrics")
     assert response.status_code == 200
     body = response.json()
-    assert body["documents"] == 5
+    assert body["documents"] == 6
     assert body["chunks"] >= 5
     assert "retrieval_success_rate" in body
 
@@ -217,5 +233,5 @@ def test_prometheus_metrics_contract() -> None:
     seed()
     response = client.get("/api/metrics/prometheus")
     assert response.status_code == 200
-    assert "docdock_documents 5" in response.text
+    assert "docdock_documents 6" in response.text
     assert "docdock_chunks" in response.text

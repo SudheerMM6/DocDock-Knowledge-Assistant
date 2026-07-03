@@ -535,3 +535,28 @@ commands and observed results, not projected metrics.
 - Rollback: restore the mini drift command and prior documentation; this would reintroduce the
   known deterministic threshold mismatch.
 - Commit readiness: ready after final documentation-only safety and diff checks.
+
+## 2026-07-03 - Cited DocDock Demo Source
+
+- Goal: answer product-orientation questions from an explicit source without weakening grounded
+  generation, citations, fallback routing, prompt-injection handling, or evaluation thresholds.
+- Files changed: one synthetic About DocDock document, corpus manifest, manifest-driven seed
+  ownership, query-rewrite vocabulary/version, API contract tests, README corpus summary, and
+  this report.
+- Behavior added: questions such as "What is DocDock Knowledge Assistant?" retrieve the
+  `about_docdock.md` demo source and return inline citations. The source is labeled synthetic
+  product documentation and explicitly states that it is not a clinic document or medical
+  software.
+- Tests added or updated: cited About DocDock API contract, six-document seed/metrics contracts,
+  and explicit zero-citation assertion for unsupported fallback.
+- Commands run:
+  - Focused API and RAG tests - passed, 23 tests.
+  - Golden evaluation - passed with zero failures and `0.9592` faithfulness.
+  - Golden drift gate - passed with zero regressions and unchanged thresholds.
+  - Repository safety audit - passed.
+  - `git diff --check` - passed.
+- Known limitation: rendered first-run guidance and debug disclosure are handled in the separate
+  frontend subticket.
+- Rollback: remove the about source/manifest entry, restore the previous query-rewrite version,
+  and restore five-document contract expectations.
+- Commit readiness: ready.

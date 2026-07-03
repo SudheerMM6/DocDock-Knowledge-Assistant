@@ -22,8 +22,8 @@ evaluation, controlled tools, and human handoff.
 
 ## What Is Implemented
 
-- Manifest-controlled synthetic clinic corpus with five canonical sources and two adversarial
-  evaluation fixtures
+- Manifest-controlled synthetic corpus with one DocDock demo source, five fictional clinic
+  sources, and two adversarial evaluation fixtures
 - Validated UTF-8 Markdown and text upload with size, type, path, empty-file, malformed-file,
   and duplicate checks
 - Section-aware chunking with deterministic document and chunk identifiers
