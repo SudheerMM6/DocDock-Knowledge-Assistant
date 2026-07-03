@@ -72,6 +72,7 @@ main {
   border: 1px solid #dce5dd;
   border-radius: 8px;
   box-shadow: 0 10px 30px rgba(26, 48, 39, 0.06);
+  min-width: 0;
 }
 
 .metric {
@@ -235,11 +236,14 @@ textarea {
   gap: 14px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: 16px;
+  min-width: 0;
 }
 
 .handoff-card {
   border: 1px solid #dce5dd;
   border-radius: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: 16px;
 }
 
@@ -303,5 +307,12 @@ pre {
 
   .handoff-grid {
     grid-template-columns: 1fr;
+  }
+
+  .panel-header,
+  .button-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    justify-content: flex-start;
   }
 }

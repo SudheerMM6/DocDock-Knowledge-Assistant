@@ -388,3 +388,25 @@ commands and observed results, not projected metrics.
 - Checks: full backend suite passed with 46 tests and no warnings; Ruff passed.
 - Rollback: restore the startup event handler and limitation note.
 - Commit readiness: ready.
+
+## 2026-07-03 — Rendered UI Audit and Mobile Overflow Fix
+
+- Goal: verify the local rendered app and correct responsive overflow found during QA.
+- Browser path: the in-app Browser connected, but its DOM snapshot API failed because the
+  runtime lacked `incrementalAriaSnapshot`. Bundled Playwright also lacked its Chromium binary,
+  so the approved fallback used existing local Chrome in an isolated headless context.
+- Rendered checks:
+  - Page title/heading and nonblank desktop layout — passed.
+  - Supported appointment question returned two inline retrieved citations — passed.
+  - Injection question returned the exact fallback, no citations, and an escalated handoff —
+    passed.
+  - Handoff UI created an unsent draft and both review/resolve clicks reached the API — passed.
+  - Console after reload — passed with no errors or warnings.
+- Finding: the 390-pixel viewport had horizontal overflow from long handoff tokens and the
+  operations button row. CSS now allows grid items and panels to shrink, wraps long tokens, and
+  wraps mobile header/button rows.
+- Checks after fix: frontend build passed; built-bundle test passed; 390-pixel viewport reported
+  equal client/scroll widths with no horizontal overflow; final mobile console was clean; handoff
+  status rendered as resolved.
+- Rollback: remove the responsive `min-width`, wrapping, and mobile flex rules.
+- Commit readiness: ready.
