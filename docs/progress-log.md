@@ -268,3 +268,17 @@ commands and observed results, not projected metrics.
 - Rollback: restore previous local identifiers consistently across settings, Compose, metrics,
   and their contract assertion.
 - Commit readiness: ready with the Compose limitation recorded.
+
+## 2026-07-03 — Legacy Fixture Removal
+
+- Goal: preserve one-project scope by removing the obsolete player-support corpus after the
+  manifest-driven clinic migration was stable.
+- Files changed: twelve five-line legacy fixtures, split across two commits, plus this log.
+- Behavior: no runtime change; the seed path already used only `data/clinic_docs/manifest.json`.
+- Checks:
+  - API and evaluation integration subset after the first removal — passed, 20 tests.
+  - Full verifier after complete removal — passed.
+- Safety: no clinic fixture or evaluation data was deleted.
+- Rollback: restore the removed files from the prototype baseline commit; runtime will still
+  ignore them unless the seed path is also reverted.
+- Commit readiness: ready.
