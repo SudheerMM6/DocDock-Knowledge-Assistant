@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from app.rag.dense_retriever import tokenize
+from app.rag.embeddings import tokenize
 
 try:
     from rank_bm25 import BM25Okapi

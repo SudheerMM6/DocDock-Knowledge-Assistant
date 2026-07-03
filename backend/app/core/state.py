@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 from datetime import UTC, datetime
 from uuid import uuid4
 
@@ -30,10 +31,11 @@ class AppState:
         self.__init__()
 
     def add_document(self, title: str, text: str, metadata: SourceMetadata) -> tuple[str, int]:
-        from app.ingestion.chunking import chunk_text
-        from app.rag.dense_retriever import embed_text
+        from app.ingestion.chunking import chunk_document
+        from app.rag.embeddings import LOCAL_EMBEDDING_PROVIDER
 
-        document_id = make_id("doc")
+        document_digest = hashlib.sha256(f"{title}\0{text}".encode()).hexdigest()[:12]
+        document_id = f"doc_{document_digest}"
         indexed_at = datetime.now(UTC)
         self.documents[document_id] = {
             "id": document_id,
@@ -42,17 +44,24 @@ class AppState:
             "metadata": metadata,
             "indexed_at": indexed_at,
         }
-        chunks = chunk_text(text)
-        for idx, chunk in enumerate(chunks, start=1):
-            chunk_id = make_id("chunk")
-            citation = f"{title}#chunk-{idx}"
+        chunks = chunk_document(text)
+        for draft in chunks:
+            chunk_digest = hashlib.sha256(
+                f"{document_id}\0{draft.index}\0{draft.text}".encode()
+            ).hexdigest()[:12]
+            chunk_id = f"chunk_{chunk_digest}"
+            citation = f"{title}#chunk-{draft.index}"
             self.chunks[chunk_id] = {
                 "id": chunk_id,
                 "document_id": document_id,
-                "text": chunk,
+                "text": draft.text,
                 "citation": citation,
                 "metadata": metadata,
-                "embedding": embed_text(chunk),
+                "chunk_index": draft.index,
+                "section_heading": draft.section_heading,
+                "embedding_provider": LOCAL_EMBEDDING_PROVIDER.info.provider,
+                "embedding_model": LOCAL_EMBEDDING_PROVIDER.info.model,
+                "embedding": LOCAL_EMBEDDING_PROVIDER.embed(draft.text),
             }
         return document_id, len(chunks)
 

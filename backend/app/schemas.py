@@ -73,6 +73,10 @@ class RetrievedChunk(BaseModel):
     text: str
     citation: str
     metadata: SourceMetadata
+    chunk_index: int = 0
+    section_heading: str | None = None
+    embedding_provider: str = "local"
+    embedding_model: str = "local-hashing-v1"
     dense_score: float = 0.0
     bm25_score: float = 0.0
     rrf_score: float = 0.0

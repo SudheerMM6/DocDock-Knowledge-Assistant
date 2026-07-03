@@ -1,7 +1,7 @@
 from functools import lru_cache
 
 from app.core.config import settings
-from app.rag.dense_retriever import tokenize
+from app.rag.embeddings import tokenize
 from app.schemas import RetrievedChunk
 
 
