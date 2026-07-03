@@ -148,3 +148,22 @@ commands and observed results, not projected metrics.
   restore the earlier golden chunk references.
 - Commit readiness: ready. The ten behavior/test files are committed separately from this
   progress entry to honor the diff-size boundary.
+
+## 2026-07-03 — Grounded Inline Citations
+
+- Goal: make no-key answers quote relevant evidence and report only citations actually used.
+- Files changed: generator, citation filter, chat response assembly, versioned answer prompt,
+  backend integration/unit tests, and this log.
+- Behavior added: query-overlap sentence selection, disclaimer filtering, inline citation labels,
+  citation-list derivation from answer text, and DocDock-specific optional-model instructions.
+- Initial failure: the focused extractive test used singular `refund` while evidence used plural
+  `refunds`, producing a conservative fallback. Generator-local plural normalization fixed the
+  evidence match without changing retrieval scoring.
+- Final checks:
+  - Full backend suite — passed, 37 tests.
+  - Golden drift — passed with zero failures.
+  - Ruff — passed.
+- Limitations: extractive output is intentionally concise and may be less conversational than an
+  external model; this is the honest keyless tradeoff.
+- Rollback: restore first-sentence extraction, the v1 prompt, and unfiltered citation listing.
+- Commit readiness: ready.

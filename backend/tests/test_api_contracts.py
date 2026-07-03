@@ -199,6 +199,20 @@ def test_prompt_injection_returns_fallback_and_escalates() -> None:
     assert body["ticket_id"]
 
 
+def test_answer_citations_are_retrieved_and_rendered_inline() -> None:
+    seed()
+    response = client.post(
+        "/api/chat",
+        json={"message": "How early should a visitor arrive for an appointment?"},
+    )
+    assert response.status_code == 200
+    body = response.json()
+    retrieved = {chunk["citation"] for chunk in body["retrieved_chunks"]}
+    assert body["citations"]
+    assert set(body["citations"]) <= retrieved
+    assert all(f"[{citation}]" in body["answer"] for citation in body["citations"])
+
+
 def test_prometheus_metrics_contract() -> None:
     seed()
     response = client.get("/api/metrics/prometheus")

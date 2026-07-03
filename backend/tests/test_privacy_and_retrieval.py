@@ -87,4 +87,6 @@ def test_generate_answer_force_no_key_uses_extractive_path() -> None:
         final_rank=1,
     )
     answer = generate_answer("Can I get a refund?", [chunk], 0.9, force_no_key_mode=True)
-    assert answer == "Refunds require receipt verification before approval."
+    assert answer == (
+        "Refunds require receipt verification before approval. [refund_policy.md#chunk-1]"
+    )

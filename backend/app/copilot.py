@@ -154,7 +154,7 @@ def run_chat(request: ChatRequest) -> ChatResponse:
     return ChatResponse(
         message_id=message_id,
         answer=answer,
-        citations=[] if answer == FALLBACK_ANSWER else citation_list(chunks),
+        citations=[] if answer == FALLBACK_ANSWER else citation_list(chunks, answer),
         confidence=confidence,
         route=route,
         ticket_id=ticket_id,
