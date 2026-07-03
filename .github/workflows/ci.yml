@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+  schedule:
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install backend dependencies
+        run: |
+          cd backend
+          pip install -r requirements.txt
+      - name: Lint backend
+        run: |
+          cd backend
+          ruff check .
+      - name: Test backend
+        run: |
+          cd backend
+          pytest
+      - name: Mini eval smoke
+        run: |
+          cd backend
+          python -m app.cli eval --dataset mini --limit 10 --min-faithfulness 0.8
+      - name: Drift gate
+        run: |
+          cd backend
+          python -m app.cli drift-check --dataset mini --limit 10
+      - name: Dependency-light project verification
+        run: |
+          python scripts/verify_project.py
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install frontend dependencies
+        run: |
+          cd frontend
+          npm install
+      - name: Build frontend
+        run: |
+          cd frontend
+          npm run build

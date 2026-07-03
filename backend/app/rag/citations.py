@@ -1,0 +1,11 @@
+from app.schemas import RetrievedChunk
+
+
+def citation_list(chunks: list[RetrievedChunk]) -> list[str]:
+    seen: set[str] = set()
+    citations: list[str] = []
+    for chunk in chunks:
+        if chunk.citation not in seen:
+            seen.add(chunk.citation)
+            citations.append(chunk.citation)
+    return citations
