@@ -124,6 +124,7 @@ def main() -> int:
     verify_ablation()
     verify_frontend_config()
     verify_banned_wording()
+    run("repository audit", [py, "scripts/audit_repository.py"])
     print("\nAll dependency-light verification checks passed.")
     print(json.dumps({"status": "pass"}, indent=2))
     return 0

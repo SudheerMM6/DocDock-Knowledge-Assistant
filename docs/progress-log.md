@@ -328,3 +328,26 @@ commands and observed results, not projected metrics.
   and diff check passed.
 - Rollback: remove the five documents; no runtime behavior is affected.
 - Commit readiness: ready.
+
+## 2026-07-03 — Repository Audit and CI Gates
+
+- Goal: enforce keyless safety and frontend checks in CI without adding a dependency.
+- Files changed: standard-library repository auditor, verifier integration, CI workflow, and this
+  log.
+- Audit coverage: committed `.env` files, strong secret patterns, non-reserved email domains,
+  phone/address patterns, fake count/compliance/uptime/testimonial claims, synthetic corpus
+  labels, exact runtime fallback, exact README disclaimer, and legacy corpus absence.
+- CI changes: `npm ci`, production build, Node build-smoke test, existing backend/eval gates, and
+  the repository audit.
+- Initial audit failures: broad phone matching classified dates/ports as phone values, generic
+  secret assignment matching classified code variables as literals, and the empty local legacy
+  directory was mistaken for tracked data. Rules were narrowed to structured phone forms,
+  quoted secret literals, and Git-tracked legacy paths without excluding a file category.
+- First staged run: backend tests and frontend build/test passed, but the auditor and wording
+  verifier flagged literal corruption markers inside the auditor source itself. Those markers
+  are now constructed by code point so the detection remains active without self-matching.
+- Final checks: auditor passed; full verifier passed; backend suite passed with 46 tests;
+  frontend build and built-bundle test passed; staged diff check passed. Workflow indentation and
+  commands were reviewed, but no standalone YAML linter is configured.
+- Rollback: remove the audit invocation and script; existing verifier behavior remains.
+- Commit readiness: ready.

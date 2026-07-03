@@ -39,6 +39,9 @@ jobs:
       - name: Dependency-light project verification
         run: |
           python scripts/verify_project.py
+      - name: Repository safety and synthetic-data audit
+        run: |
+          python scripts/audit_repository.py
 
   frontend:
     runs-on: ubuntu-latest
@@ -50,8 +53,12 @@ jobs:
       - name: Install frontend dependencies
         run: |
           cd frontend
-          npm install
+          npm ci
       - name: Build frontend
         run: |
           cd frontend
           npm run build
+      - name: Test production bundle
+        run: |
+          cd frontend
+          npm test
