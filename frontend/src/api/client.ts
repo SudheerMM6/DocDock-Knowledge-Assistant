@@ -1,5 +1,10 @@
 import type { IssueCategory } from "../types/api";
-import type { ChatResponse, MetricsResponse } from "../types/api";
+import type {
+  ChatResponse,
+  HandoffListResponse,
+  HandoffStatus,
+  MetricsResponse,
+} from "../types/api";
 
 const API_BASE = import.meta.env.VITE_API_BASE ?? "http://localhost:8000";
 
@@ -43,6 +48,20 @@ export function getLatestEval(): Promise<unknown> {
 
 export function getTraces(): Promise<unknown> {
   return request("/api/traces?limit=25");
+}
+
+export function getHandoffs(): Promise<HandoffListResponse> {
+  return request<HandoffListResponse>("/api/handoffs");
+}
+
+export function updateHandoff(
+  handoffId: string,
+  status: HandoffStatus,
+): Promise<unknown> {
+  return request(`/api/handoffs/${handoffId}`, {
+    method: "PATCH",
+    body: JSON.stringify({ status }),
+  });
 }
 
 export function submitFeedback(payload: {

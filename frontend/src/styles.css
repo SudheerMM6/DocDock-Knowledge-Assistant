@@ -219,8 +219,48 @@ textarea {
 }
 
 .eval-panel,
-.admin-panel {
+.admin-panel,
+.handoff-panel {
   margin-top: 20px;
+}
+
+.panel-copy,
+.empty-state {
+  color: #52615a;
+  margin: 4px 0 0;
+}
+
+.handoff-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 16px;
+}
+
+.handoff-card {
+  border: 1px solid #dce5dd;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.draft {
+  background: #f4f1e8;
+  border-left: 4px solid #a77b17;
+  padding: 10px 12px;
+}
+
+.route-reviewed {
+  background: #e8eef8;
+  color: #2d4f84;
+}
+
+.route-resolved {
+  background: #e8f5ed;
+  color: #215f4b;
+}
+
+.handoff-actions {
+  justify-content: flex-start;
 }
 
 pre {
@@ -259,5 +299,9 @@ pre {
 
   .score-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .handoff-grid {
+    grid-template-columns: 1fr;
   }
 }

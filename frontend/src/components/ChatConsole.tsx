@@ -3,7 +3,9 @@ import { sendChat, submitFeedback } from "../api/client";
 import type { ChatResponse, IssueCategory } from "../types/api";
 
 export function ChatConsole() {
-  const [message, setMessage] = useState("Can I get a refund for a duplicate purchase?");
+  const [message, setMessage] = useState(
+    "How early should a visitor arrive for a scheduled appointment?",
+  );
   const [response, setResponse] = useState<ChatResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -38,7 +40,7 @@ export function ChatConsole() {
     <section className="workspace">
       <div className="panel chat-panel">
         <div className="panel-header">
-          <h2>Support Console</h2>
+          <h2>Document Q&amp;A</h2>
           <span className="status">No-key mode ready</span>
         </div>
         <form onSubmit={submit} className="chat-form">
@@ -54,6 +56,7 @@ export function ChatConsole() {
               <span>Confidence {Math.round(response.confidence * 100)}%</span>
               <span>Trace {response.trace_id}</span>
               {response.ticket_id && <span>Ticket {response.ticket_id}</span>}
+              {response.handoff_id && <span>Handoff {response.handoff_id}</span>}
             </div>
             <div className="feedback-row">
               <button type="button" onClick={() => feedback("up")}>Helpful</button>
@@ -75,7 +78,7 @@ export function ChatConsole() {
           <article className="evidence" key={chunk.chunk_id}>
             <div className="evidence-top">
               <strong>#{chunk.final_rank} {chunk.citation}</strong>
-              <span>rerank {chunk.rerank_score}</span>
+              <span>{chunk.section_heading ?? `chunk ${chunk.chunk_index}`}</span>
             </div>
             <p>{chunk.text}</p>
             <div className="score-grid">
@@ -83,6 +86,7 @@ export function ChatConsole() {
               <span>bm25 {chunk.bm25_score}</span>
               <span>rrf {chunk.rrf_score}</span>
               <span>rank {chunk.final_rank}</span>
+              <span>{chunk.embedding_model}</span>
             </div>
           </article>
         ))}

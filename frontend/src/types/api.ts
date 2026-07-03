@@ -13,6 +13,10 @@ export interface RetrievedChunk {
   text: string;
   citation: string;
   metadata: Record<string, unknown>;
+  chunk_index: number;
+  section_heading?: string;
+  embedding_provider: string;
+  embedding_model: string;
   dense_score: number;
   bm25_score: number;
   rrf_score: number;
@@ -27,6 +31,7 @@ export interface ChatResponse {
   confidence: number;
   route: Route;
   ticket_id?: string;
+  handoff_id?: string;
   classifications: Record<string, unknown>;
   retrieved_chunks: RetrievedChunk[];
   prompt_versions: Record<string, string>;
@@ -45,4 +50,24 @@ export interface MetricsResponse {
   p95_latency_ms: number;
   estimated_cost: number;
   error_rate: number;
+}
+
+export type HandoffStatus = "open" | "reviewed" | "resolved";
+
+export interface Handoff {
+  id: string;
+  status: HandoffStatus;
+  summary: string;
+  reason: string;
+  intent: string;
+  confidence: number;
+  trace_id: string;
+  retrieved_sources: string[];
+  draft_response: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface HandoffListResponse {
+  handoffs: Handoff[];
 }
