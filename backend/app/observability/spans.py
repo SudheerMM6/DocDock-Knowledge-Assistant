@@ -14,7 +14,7 @@ def span(name: str, **attributes: object) -> Iterator[None]:
     if trace is None:
         yield
         return
-    tracer = trace.get_tracer("playersupport-ai-copilot")
+    tracer = trace.get_tracer("docdock-knowledge-assistant")
     with tracer.start_as_current_span(name) as active_span:
         for key, value in attributes.items():
             active_span.set_attribute(key, str(value))

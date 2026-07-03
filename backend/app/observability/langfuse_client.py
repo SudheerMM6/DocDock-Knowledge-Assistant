@@ -22,6 +22,6 @@ def publish_trace_event(trace_id: str, event_type: str, payload: dict[str, Any])
         secret_key=settings.langfuse_secret_key,
         host=settings.langfuse_host,
     )
-    trace = client.trace(id=trace_id, name=f"playersupport.{event_type}")
+    trace = client.trace(id=trace_id, name=f"docdock.{event_type}")
     trace.event(name=event_type, metadata=payload)
     client.flush()

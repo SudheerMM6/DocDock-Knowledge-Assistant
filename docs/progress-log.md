@@ -282,3 +282,14 @@ commands and observed results, not projected metrics.
 - Rollback: restore the removed files from the prototype baseline commit; runtime will still
   ignore them unless the seed path is also reverted.
 - Commit readiness: ready.
+
+## 2026-07-03 — Runtime Identifier Follow-Up
+
+- Goal: remove the four remaining legacy identifiers from executable configuration and optional
+  observability hooks.
+- Files changed: Alembic fallback URL, query-rewrite prompt, OpenTelemetry tracer name, optional
+  Langfuse trace name, and this log.
+- Checks: backend suite passed with 46 tests; Ruff passed; full verifier passed.
+- No API contract, dependency, external credential, or hosted service behavior was added.
+- Rollback: restore the four string values together.
+- Commit readiness: ready.
