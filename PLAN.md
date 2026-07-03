@@ -3,9 +3,8 @@
 ## Revised Plan Summary
 DocDock Knowledge Assistant is one production-style local AI support platform for synthetic
 clinic documents. RAG, citations, evaluation, observability, controlled tools, feedback, and
-human handoff remain internal modules of this project. The existing PlayerSupport implementation
-described below is the reusable implementation baseline for the DocDock migration, not a second
-product.
+human handoff remain internal modules of this project. The original support prototype was the
+implementation baseline for the completed DocDock migration, not a second product.
 
 Core rules:
 - Use "production-style" for maturity claims.
@@ -103,7 +102,7 @@ Backend:
 - Langfuse mirroring is optional and credential-gated; local mode does not require external observability services.
 
 Frontend:
-- React/TypeScript support console for chat, citations, confidence, route, feedback, escalation state, and trace IDs.
+- React/TypeScript document console for chat, citations, confidence, route, feedback, escalation state, and trace IDs.
 - Admin dashboard for documents, tickets, feedback, eval runs, retriever ablations, metrics, and trace links.
 
 ## Corrected Folder Structure
@@ -130,7 +129,7 @@ backend/
     prompts/{support_answer_v1.md,query_rewrite_v1.md,intent_classifier_v1.md}
   tests/
 frontend/src/{pages,components,api,charts,types}/
-data/support_docs/
+data/clinic_docs/
 data/eval/golden_questions.jsonl
 docs/
   decisions/{001-project-scope.md,002-sparse-retrieval-choice.md,003-trace-redaction-policy.md}
@@ -186,6 +185,14 @@ Response: `{tickets:[{id,status,summary,intent,urgency,confidence,trace_id,creat
 ### `PATCH /api/tickets/{ticket_id}`
 Request: `{status, assignee?, resolution_note?}`.
 Response: `{ticket}`.
+
+### `GET /api/handoffs`
+Query: `status?`.
+Response: `{handoffs:[{id,status,summary,reason,intent,confidence,trace_id,retrieved_sources,draft_response,created_at,updated_at}]}`.
+
+### `PATCH /api/handoffs/{handoff_id}`
+Request: `{status:"reviewed"|"resolved", reviewer_note?}`.
+Response: `{handoff}`.
 
 ### `POST /api/feedback`
 Request: `{message_id?, trace_id, rating:"up"|"down", issue_category:"wrong_answer"|"missing_citation"|"bad_retrieval"|"hallucination"|"should_have_escalated"|"other", correction?, expected_source_ids?}`.

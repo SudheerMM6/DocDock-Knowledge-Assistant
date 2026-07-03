@@ -293,3 +293,21 @@ commands and observed results, not projected metrics.
 - No API contract, dependency, external credential, or hosted service behavior was added.
 - Rollback: restore the four string values together.
 - Commit readiness: ready.
+
+## 2026-07-03 — README, Architecture, and RAG Documentation
+
+- Goal: provide a technically reviewable, claim-bounded guide to the implemented keyless MVP.
+- Files changed: README, project status plan, architecture design, RAG design, master-plan
+  reconciliation, and this log.
+- Documentation distinguishes implemented, optional, deferred, and unimplemented behavior; it
+  includes the prominent synthetic-system disclaimer and exact fallback.
+- Checks:
+  - Required README section scan — passed.
+  - Legacy product-term scan for this documentation slice — passed with no matches.
+  - Full verifier — passed.
+  - `git diff --check` — passed.
+- Limitations are explicit: no hosted deployment, production auth, OCR, durable handoffs, or
+  Docker verification claim.
+- Rollback: restore the prior README and remove the three new design documents; runtime is
+  unaffected.
+- Commit readiness: ready.
