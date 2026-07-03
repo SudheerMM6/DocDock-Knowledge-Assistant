@@ -80,3 +80,28 @@ commands and observed results, not projected metrics.
 - Limitations: runtime seeding still uses the old support corpus until the next ticket.
 - Rollback: remove `data/clinic_docs/`; no application state or contract depends on it yet.
 - Commit readiness: ready.
+
+## 2026-07-03 — Clinic Runtime and Golden-Set Migration
+
+- Goal: seed only canonical clinic sources, classify clinic intents, enforce risky-action fallback,
+  and replace the player-support golden set.
+- Files changed: ingestion seed, intent classifier, chat routing, safety/redaction helpers,
+  deterministic tokenizer, API integration tests, eval JSONL, and seed demo.
+- Behavior added:
+  - Manifest-validated seeding loads five canonical documents and excludes two adversarial files.
+  - Clinical-risk and unsupported appointment/payment actions escalate with the exact fallback.
+  - Prompt-injection phrases force fallback and escalation.
+  - Synthetic record tokens are redacted in tickets and traces.
+- Initial failures: two redaction tests and six golden cases failed. Root causes were an unhandled
+  synthetic record token, generic corpus boilerplate inflating lexical confidence, literal-only
+  unsupported-action matching, and missing injection classification. Ruff also reported two
+  long lines and the seed script's path-bootstrap imports.
+- Final commands:
+  - Backend pytest — passed, 24 tests with two existing lifespan deprecation warnings.
+  - Golden drift check — passed with zero failures.
+  - Ruff over `backend` and `scripts` — passed.
+  - `python scripts/seed_demo.py` — passed with five documents and a keyless mini eval.
+- Limitations: answer extraction remains sentence-based; deterministic chunk identifiers and
+  structured agent tools are separate tickets.
+- Rollback: restore the old seed path, classifier rules, and golden JSONL together.
+- Commit readiness: ready.

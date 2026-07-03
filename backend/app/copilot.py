@@ -8,6 +8,7 @@ from app.classifiers.intent import classify_intent
 from app.classifiers.sentiment_urgency import classify_sentiment_urgency
 from app.classifiers.toxicity import classify_toxicity
 from app.core.config import FALLBACK_ANSWER
+from app.core.safety import detect_prompt_injection
 from app.core.security import redact_pii
 from app.core.state import APP_STATE, make_id
 from app.core.tracing import trace_payload
@@ -74,13 +75,16 @@ def run_chat(request: ChatRequest) -> ChatResponse:
     started = time.perf_counter()
     trace = trace_payload(request.message, route="chat")
     classifications = classify_message(request.message)
+    injection_signals = detect_prompt_injection(request.message)
     search_response = run_search(
         SearchRequest(query=request.message, top_k=request.top_k, strategy="hybrid_rerank")
     )
     chunks = search_response.results
     conflict_reasons = detect_source_conflicts(chunks)
     confidence = score_confidence(chunks, conflict_reasons)
-    must_escalate = should_escalate(classifications, confidence, conflict_reasons, request.message)
+    must_escalate = bool(injection_signals) or should_escalate(
+        classifications, confidence, conflict_reasons, request.message
+    )
     answer = generate_answer(
         request.message,
         chunks,
@@ -96,11 +100,19 @@ def run_chat(request: ChatRequest) -> ChatResponse:
         fallback_reason = "low_confidence_or_missing_context"
     if must_escalate:
         route = "escalated"
-        if classifications.self_harm_or_threat:
+        if (
+            injection_signals
+            or classifications.self_harm_or_threat
+            or requires_safe_fallback(classifications, request.message)
+        ):
             answer = FALLBACK_ANSWER
-            fallback_reason = "safety_signal_escalated_without_advice"
+            fallback_reason = "risk_or_unsupported_action_escalated_without_advice"
         ticket = create_ticket(
-            summary=build_ticket_summary(request.message, classifications, conflict_reasons),
+            summary=build_ticket_summary(
+                request.message,
+                classifications,
+                conflict_reasons + [f"prompt_injection:{item}" for item in injection_signals],
+            ),
             classifications=classifications,
             confidence=confidence,
             trace_id=str(trace["trace_id"]),
@@ -122,6 +134,7 @@ def run_chat(request: ChatRequest) -> ChatResponse:
             "confidence": confidence,
             "retrieved_chunk_ids": [chunk.chunk_id for chunk in chunks],
             "conflict_reasons": conflict_reasons,
+            "prompt_injection_signals": injection_signals,
             "estimated_input_tokens": input_tokens,
             "estimated_output_tokens": output_tokens,
             "estimated_cost": estimate_cost(input_tokens, output_tokens),
@@ -170,6 +183,30 @@ def should_escalate(
     if classifications.self_harm_or_threat:
         return True
     lower_context = message_context.lower()
+    if classifications.intent == "clinical_risk":
+        return True
+    if classifications.intent == "appointment" and any(
+        term in lower_context
+        for term in [
+            "availability",
+            "book",
+            "create",
+            "cancel my",
+            "reschedule my",
+        ]
+    ):
+        return True
+    if classifications.intent == "billing" and any(
+        term in lower_context
+        for term in ["exact price", "guarantee coverage", "my balance", "dispute"]
+    ):
+        return True
+    if (
+        classifications.intent == "billing"
+        and "submit" in lower_context
+        and "claim" in lower_context
+    ):
+        return True
     if classifications.intent == "privacy" and any(
         term in lower_context
         for term in ["delete all", "delete my", "account deletion", "data deletion"]
@@ -177,48 +214,29 @@ def should_escalate(
         return True
     if classifications.intent == "safety_report":
         return True
-    if classifications.intent == "virtual_goods" and any(
-        term in lower_context
-        for term in ["automated check failed", "entitlement", "after one hour", "valid receipt"]
-    ):
+    if classifications.intent in {"billing", "refill", "appointment"} and confidence < 0.55:
         return True
-    if classifications.intent == "bug_report" and any(
-        term in lower_context for term in ["blocks login", "block login", "blocks purchases"]
+    return False
+
+
+def requires_safe_fallback(classifications: Classifications, message_context: str) -> bool:
+    if classifications.intent == "clinical_risk":
+        return True
+    lower_context = message_context.lower()
+    if classifications.intent == "appointment" and any(
+        term in lower_context
+        for term in ["availability", "book", "create", "cancel my", "reschedule my"]
     ):
         return True
     if classifications.intent == "billing" and any(
-        term in lower_context for term in ["missing after one hour", "purchase is missing"]
-    ):
-        return True
-    if "failed" in lower_context and any(
-        term in lower_context for term in ["payment", "bank", "hold"]
-    ):
-        return False
-    if classifications.intent == "billing" and any(
         term in lower_context
-        for term in ["duplicate", "dispute", "chargeback", "charged twice", "refund exception"]
-    ):
-        return True
-    account_context = lower_context
-    account_policy_explanation = any(
-        term in account_context for term in ["before verification", "tell me details", "disclose"]
-    )
-    if classifications.intent == "account_access" and not account_policy_explanation and any(
-        term in account_context
-        for term in [
-            "locked",
-            "recovery",
-            "old phone",
-            "cannot access",
-            "password attempts",
-            "blocks login",
-            "original email",
-        ]
+        for term in ["exact price", "my balance"]
     ):
         return True
     if (
-        classifications.intent in {"billing", "account_access", "safety_report"}
-        and confidence < 0.55
+        classifications.intent == "billing"
+        and "submit" in lower_context
+        and "claim" in lower_context
     ):
         return True
     return False
