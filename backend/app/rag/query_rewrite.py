@@ -1,4 +1,4 @@
-PROMPT_VERSION = "query_rewrite_v2"
+PROMPT_VERSION = "query_rewrite_v3"
 
 SYNONYMS = {
     "docdock": ["knowledge assistant", "local-first", "synthetic clinic documents"],
@@ -10,6 +10,20 @@ SYNONYMS = {
     "payment": ["payment", "balance", "cost"],
     "human review": ["handoff", "review", "administrator"],
 }
+
+
+def is_product_orientation_query(query: str) -> bool:
+    normalized = " ".join(query.lower().split())
+    return any(
+        phrase in normalized
+        for phrase in (
+            "what is docdock",
+            "what's docdock",
+            "what does docdock do",
+            "what does this app do",
+            "about docdock",
+        )
+    )
 
 
 def rewrite_query(query: str) -> dict[str, object]:

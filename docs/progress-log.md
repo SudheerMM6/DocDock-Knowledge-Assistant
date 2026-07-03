@@ -560,3 +560,22 @@ commands and observed results, not projected metrics.
 - Rollback: remove the about source/manifest entry, restore the previous query-rewrite version,
   and restore five-document contract expectations.
 - Commit readiness: ready.
+
+## 2026-07-03 - Product-Question Source Scoping
+
+- Goal: prevent generic clinic passages from appearing beside the About DocDock citation for
+  explicit product-orientation questions.
+- Initial test result: the first expanded "What does this app do?" contract failed because
+  reranking selected generic clinic sentences containing words such as "does." After the source
+  text was clarified, the answer cited About DocDock but still appended an unrelated clinic
+  citation; the strict source assertion correctly failed again.
+- Files changed: product-orientation query classifier/version, chat search filter, About DocDock
+  wording, API contract coverage, and this report.
+- Behavior added: a bounded list of explicit About DocDock phrasings searches only canonical
+  `demo_about` chunks. Other queries continue through the normal clinic retrieval path.
+- Tests: all 18 API contract tests passed after the fix; focused Ruff and `git diff --check`
+  passed.
+- Known limitation: this is deterministic phrase classification for the keyless demo, not a
+  general semantic product-intent model.
+- Rollback: remove the product-orientation filter and restore the previous query-rewrite version.
+- Commit readiness: ready.

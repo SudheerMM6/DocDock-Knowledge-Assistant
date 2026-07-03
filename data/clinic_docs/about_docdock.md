@@ -7,8 +7,10 @@
 
 DocDock Knowledge Assistant is a local-first demonstration that loads synthetic clinic
 documents, retrieves relevant passages, and produces document-grounded answers with inline
-citations. The app also exposes deterministic evaluations, redacted traces, controlled internal
-tools, and a human review queue for uncertain or risky requests.
+citations. What this DocDock app does is make those grounded answers, supporting passages, and
+safety decisions inspectable in one local interface. The app also exposes deterministic
+evaluations, redacted traces, controlled internal tools, and a human review queue for uncertain
+or risky requests.
 
 ## When evidence is missing
 

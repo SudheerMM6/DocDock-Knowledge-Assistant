@@ -28,6 +28,7 @@ from app.rag.generator import PROMPT_VERSION as ANSWER_PROMPT_VERSION
 from app.rag.generator import generate_answer
 from app.rag.hybrid_retriever import retrieve
 from app.rag.query_rewrite import PROMPT_VERSION as REWRITE_PROMPT_VERSION
+from app.rag.query_rewrite import is_product_orientation_query
 from app.rag.reranker import rerank
 from app.schemas import (
     ChatRequest,
@@ -85,7 +86,16 @@ def run_chat(request: ChatRequest) -> ChatResponse:
         "classified",
     )
     search_response = run_search(
-        SearchRequest(query=request.message, top_k=request.top_k, strategy="hybrid_rerank")
+        SearchRequest(
+            query=request.message,
+            top_k=request.top_k,
+            strategy="hybrid_rerank",
+            filters=(
+                {"source_type": "demo_about"}
+                if is_product_orientation_query(request.message)
+                else None
+            ),
+        )
     )
     chunks = search_response.results
     record_tool_call(

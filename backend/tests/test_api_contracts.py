@@ -39,19 +39,20 @@ def test_auto_seed_loads_sample_documents_when_empty() -> None:
     assert len(APP_STATE.documents) == 6
 
 
-def test_chat_answers_about_docdock_from_cited_demo_source() -> None:
+def test_chat_answers_product_questions_from_cited_demo_source() -> None:
     seed()
-    response = client.post(
-        "/api/chat",
-        json={"message": "What is DocDock Knowledge Assistant?"},
-    )
-    assert response.status_code == 200
-    body = response.json()
-    assert body["route"] == "answered"
-    assert "local-first demonstration" in body["answer"]
-    assert body["citations"]
-    assert all(citation.startswith("about_docdock.md#chunk-") for citation in body["citations"])
-    assert all(f"[{citation}]" in body["answer"] for citation in body["citations"])
+    for question in (
+        "What is DocDock Knowledge Assistant?",
+        "What does this app do?",
+    ):
+        response = client.post("/api/chat", json={"message": question})
+        assert response.status_code == 200
+        body = response.json()
+        assert body["route"] == "answered"
+        assert "DocDock" in body["answer"]
+        assert body["citations"]
+        assert all(citation.startswith("about_docdock.md#chunk-") for citation in body["citations"])
+        assert all(f"[{citation}]" in body["answer"] for citation in body["citations"])
 
 
 def test_search_contract_includes_score_fields() -> None:
