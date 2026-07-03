@@ -378,3 +378,13 @@ commands and observed results, not projected metrics.
   audit passed; diff check passed.
 - Rollback: restore the prior documents from the baseline; runtime is unaffected.
 - Commit readiness: ready.
+
+## 2026-07-03 — FastAPI Lifespan Maintenance
+
+- Goal: remove the deprecated startup-event warning without changing startup behavior.
+- Files changed: FastAPI application lifecycle, limitation list, and this log.
+- Behavior preserved: optional database hydration, synthetic seeding, and prompt registration run
+  once at application startup.
+- Checks: full backend suite passed with 46 tests and no warnings; Ruff passed.
+- Rollback: restore the startup event handler and limitation note.
+- Commit readiness: ready.

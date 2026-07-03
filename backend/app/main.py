@@ -1,4 +1,5 @@
 import time
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -19,6 +20,16 @@ from app.schemas import HealthResponse
 
 configure_logging()
 
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    load_documents_into_memory()
+    load_operational_state_into_memory()
+    seed_sample_documents_if_empty()
+    register_prompt_versions()
+    yield
+
+
 app = FastAPI(
     title="DocDock Knowledge Assistant",
     version=settings.app_version,
@@ -26,6 +37,7 @@ app = FastAPI(
         "Production-style local assistant for synthetic clinic documents with grounded RAG, "
         "evaluation, observability, and human handoff."
     ),
+    lifespan=lifespan,
 )
 
 app.add_middleware(
@@ -65,14 +77,6 @@ async def request_metrics_middleware(request: Request, call_next):
         APP_STATE.latencies_ms.append((time.perf_counter() - started) * 1000)
     response.headers["x-trace-id"] = str(trace["trace_id"])
     return response
-
-
-@app.on_event("startup")
-def seed_local_demo_documents() -> None:
-    load_documents_into_memory()
-    load_operational_state_into_memory()
-    seed_sample_documents_if_empty()
-    register_prompt_versions()
 
 
 @app.get("/health", response_model=HealthResponse)

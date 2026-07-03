@@ -47,8 +47,6 @@ placeholders. CI and the required runtime use no paid API key.
 - No rate limiting
 - No hosted deployment validation
 - Compose configuration not executed during the local audit because Docker was unavailable
-- FastAPI startup event emits a deprecation warning and should migrate to lifespan in a future
-  maintenance ticket
 
 This project is not a medical device, clinical decision system, record system, or compliance
 claim.
