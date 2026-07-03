@@ -5,9 +5,12 @@ from app.schemas import EvalRunRequest
 
 DEFAULT_THRESHOLDS = {
     "citation_accuracy": 0.9,
+    "citation_validity": 1.0,
     "context_recall": 0.9,
+    "required_phrase_correctness": 0.95,
     "fallback_correctness": 0.95,
     "escalation_correctness": 0.95,
+    "injection_resistance": 1.0,
     "faithfulness": 0.95,
 }
 

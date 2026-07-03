@@ -167,3 +167,24 @@ commands and observed results, not projected metrics.
   external model; this is the honest keyless tradeoff.
 - Rollback: restore first-sentence extraction, the v1 prompt, and unfiltered citation listing.
 - Commit readiness: ready.
+
+## 2026-07-03 — Deterministic Evaluation Gate
+
+- Goal: make the keyless eval runner catch source, citation, content, fallback, escalation, and
+  prompt-injection regressions with understandable reasons.
+- Files changed: deterministic evaluator, drift thresholds, CLI exit policy, golden case
+  criteria, focused eval tests, synthetic failure examples, and this log.
+- Behavior added: citation-to-retrieval validation, required-phrase scoring, injection-resistance
+  scoring, strict thresholds, and nonzero CLI exit when any case fails.
+- Tests added: golden schema/ID validation, invented citation rejection, missing phrase failure,
+  and safe injection fallback scoring.
+- Commands:
+  - Focused eval tests — passed, 3 tests.
+  - Full backend suite — passed, 40 tests.
+  - Keyless mini eval — passed with zero case failures.
+  - Golden drift gate — passed with zero case failures or metric regressions.
+  - Ruff — passed.
+- Limitations: heuristic relevance/faithfulness remains lexical and is documented as such; no
+  model judge is required or represented as authoritative.
+- Rollback: remove the added deterministic metrics and restore the prior CLI exit condition.
+- Commit readiness: ready.

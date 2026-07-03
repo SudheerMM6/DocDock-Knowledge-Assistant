@@ -28,7 +28,8 @@ def cmd_eval(args: argparse.Namespace) -> int:
         )
     )
     print(json.dumps(_jsonable(run), indent=2))
-    return 0 if run["scores"].get("faithfulness", 0.0) >= args.min_faithfulness else 1
+    faithfulness_passed = run["scores"].get("faithfulness", 0.0) >= args.min_faithfulness
+    return 0 if faithfulness_passed and run["failure_count"] == 0 else 1
 
 
 def cmd_compare(args: argparse.Namespace) -> int:

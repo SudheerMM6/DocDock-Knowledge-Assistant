@@ -61,9 +61,12 @@ def test_heuristic_judge_scores_grounded_answer() -> None:
 def test_drift_thresholds_cover_core_eval_metrics() -> None:
     assert {
         "citation_accuracy",
+        "citation_validity",
         "context_recall",
+        "required_phrase_correctness",
         "fallback_correctness",
         "escalation_correctness",
+        "injection_resistance",
         "faithfulness",
     } <= set(DEFAULT_THRESHOLDS)
 
