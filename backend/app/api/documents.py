@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, File, Form, UploadFile
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 
 from app.core.state import APP_STATE
 from app.ingestion.indexing import index_document
+from app.ingestion.loaders import UploadValidationError, extract_uploaded_text
 from app.schemas import DocumentsResponse, DocumentSummary, DocumentUploadResponse, SourceMetadata
 
 router = APIRouter(prefix="/api/documents", tags=["documents"])
@@ -12,7 +13,7 @@ router = APIRouter(prefix="/api/documents", tags=["documents"])
 @router.post("/upload", response_model=DocumentUploadResponse)
 async def upload_document(
     file: UploadFile = File(...),
-    source_owner: str = Form("support-ops"),
+    source_owner: str = Form("democare-admin"),
     source_type: str = Form("policy"),
     version: str = Form("v1"),
     effective_date: str = Form("2026-01-01"),
@@ -21,7 +22,16 @@ async def upload_document(
     last_reviewed_at: str | None = Form(None),
 ) -> DocumentUploadResponse:
     raw = await file.read()
-    text = raw.decode("utf-8")
+    try:
+        text, content_hash = extract_uploaded_text(file.filename, raw)
+    except UploadValidationError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
+    duplicate = any(
+        document.get("content_hash") == content_hash
+        for document in APP_STATE.documents.values()
+    )
+    if duplicate:
+        raise HTTPException(status_code=409, detail="document content is already indexed")
     metadata = SourceMetadata(
         source_owner=source_owner,
         source_type=source_type,
@@ -36,6 +46,7 @@ async def upload_document(
         text,
         metadata,
     )
+    APP_STATE.documents[document_id]["content_hash"] = content_hash
     return DocumentUploadResponse(
         document_id=document_id,
         chunks_created=chunks_created,

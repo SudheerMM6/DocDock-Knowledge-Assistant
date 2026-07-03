@@ -105,3 +105,21 @@ commands and observed results, not projected metrics.
   structured agent tools are separate tickets.
 - Rollback: restore the old seed path, classifier rules, and golden JSONL together.
 - Commit readiness: ready.
+
+## 2026-07-03 — Validated Local Document Upload
+
+- Goal: provide a meaningful keyless ingestion boundary for Markdown and UTF-8 text.
+- Files changed: upload API, local text extractor, ingestion integration tests, and this log.
+- Behavior added: filename/path validation, one-megabyte limit, supported-extension check,
+  UTF-8 and binary validation, empty-text rejection, content hashing, and duplicate rejection.
+- Tests added: valid Markdown indexing plus empty, unsupported, malformed, oversized, duplicate,
+  and path-bearing filename cases.
+- Commands:
+  - Focused ingestion tests — passed, 7 tests.
+  - Full backend suite — passed, 31 tests.
+  - Initial Ruff run — failed on two lines over 100 characters; both were wrapped.
+  - Final Ruff rerun — passed.
+- Limitations: MVP supports `.md` and `.txt`; PDF/OCR is intentionally deferred. Duplicate
+  detection is process-local in no-database mode.
+- Rollback: restore direct UTF-8 decoding in the endpoint and remove the focused test module.
+- Commit readiness: ready.
