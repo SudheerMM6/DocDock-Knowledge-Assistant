@@ -119,6 +119,15 @@ class ChatResponse(BaseModel):
     trace_id: str
 
 
+class AgentToolCall(BaseModel):
+    id: str
+    trace_id: str
+    tool_name: str
+    redacted_arguments: dict[str, Any]
+    outcome: str
+    created_at: datetime
+
+
 class Ticket(BaseModel):
     id: str
     status: TicketStatus

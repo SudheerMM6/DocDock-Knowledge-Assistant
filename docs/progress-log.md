@@ -188,3 +188,20 @@ commands and observed results, not projected metrics.
   model judge is required or represented as authoritative.
 - Rollback: remove the added deterministic metrics and restore the prior CLI exit condition.
 - Commit readiness: ready.
+
+## 2026-07-03 — Controlled Agent Tool Registry
+
+- Goal: define the complete agent capability boundary without adding model autonomy or external
+  side effects.
+- Files changed: typed tool registry, tool-call schema/state, focused tests, and this log.
+- Behavior added: exactly seven allowlisted tools, undefined-tool rejection, side-effect labels,
+  recursive argument redaction, and in-memory audit records linked to a trace.
+- Tests:
+  - Exact allowlist and absence of send tools — passed.
+  - Undefined external-send tool rejection — passed.
+  - Email and synthetic-record redaction in tool arguments — passed.
+  - Full backend suite — passed, 43 tests.
+  - Ruff — passed.
+- Limitations: this ticket defines and audits tools but does not yet execute the handoff workflow.
+- Rollback: remove `app/agent`, its schema/state collection, and focused tests.
+- Commit readiness: ready.
