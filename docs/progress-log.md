@@ -247,3 +247,24 @@ commands and observed results, not projected metrics.
   tests remain the behavioral evidence for transitions and safety.
 - Rollback: remove the handoff panel and client methods, then restore the previous app title.
 - Commit readiness: ready. The ten frontend files are committed separately from this log entry.
+
+## 2026-07-03 — Runtime Identity and Local Configuration
+
+- Goal: remove PlayerSupport identifiers from the running DocDock API, CLI, metrics, source
+  defaults, and local database configuration without changing endpoint shapes.
+- Files changed: FastAPI app metadata, CLI description, Prometheus names, settings/schema
+  defaults, API contract test, `.env.example`, Compose configuration, and this log.
+- Behavior added: `docdock_*` metrics, DocDock local database defaults, and synthetic clinic
+  source ownership.
+- Commands:
+  - Full backend suite — passed, 46 tests.
+  - Ruff — passed.
+  - `python scripts/verify_project.py` — passed.
+  - `docker compose config --quiet` — not run; Docker is not installed in this environment.
+    PowerShell retained the previous process exit code after the command-not-found error, so that
+    value is not treated as a pass.
+- Limitations: Compose syntax remains unverified by Docker until the final audit can run in an
+  environment with Docker.
+- Rollback: restore previous local identifiers consistently across settings, Compose, metrics,
+  and their contract assertion.
+- Commit readiness: ready with the Compose limitation recorded.

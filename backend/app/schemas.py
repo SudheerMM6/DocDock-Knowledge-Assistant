@@ -21,7 +21,7 @@ IssueCategory = Literal[
 
 
 class SourceMetadata(BaseModel):
-    source_owner: str = "support-ops"
+    source_owner: str = "democare-admin"
     source_type: str = "policy"
     version: str = "v1"
     effective_date: str = "2026-01-01"

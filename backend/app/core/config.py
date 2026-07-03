@@ -9,7 +9,7 @@ FALLBACK_ANSWER = "I don’t know based on the available support documents."
 class Settings:
     app_env: str = "local"
     log_level: str = "INFO"
-    database_url: str = "postgresql+psycopg://playersupport:playersupport@localhost:5432/playersupport"
+    database_url: str = "postgresql+psycopg://docdock:docdock@localhost:5432/docdock"
     use_database: bool = False
     openai_api_key: str = ""
     embedding_model: str = "local-hashing-v1"
@@ -34,7 +34,7 @@ def get_settings() -> Settings:
         log_level=os.getenv("LOG_LEVEL", "INFO"),
         database_url=os.getenv(
             "DATABASE_URL",
-            "postgresql+psycopg://playersupport:playersupport@localhost:5432/playersupport",
+            "postgresql+psycopg://docdock:docdock@localhost:5432/docdock",
         ),
         use_database=os.getenv("USE_DATABASE", "false").lower() == "true",
         openai_api_key=os.getenv("OPENAI_API_KEY", ""),

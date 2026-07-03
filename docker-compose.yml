@@ -1,17 +1,17 @@
 services:
   db:
     image: pgvector/pgvector:pg16
-    container_name: playersupport-db
+    container_name: docdock-db
     environment:
-      POSTGRES_USER: playersupport
-      POSTGRES_PASSWORD: playersupport
-      POSTGRES_DB: playersupport
+      POSTGRES_USER: docdock
+      POSTGRES_PASSWORD: docdock
+      POSTGRES_DB: docdock
     ports:
       - "5432:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U playersupport -d playersupport"]
+      test: ["CMD-SHELL", "pg_isready -U docdock -d docdock"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -22,7 +22,7 @@ services:
       dockerfile: backend/Dockerfile
     environment:
       APP_ENV: local
-      DATABASE_URL: postgresql+psycopg://playersupport:playersupport@db:5432/playersupport
+      DATABASE_URL: postgresql+psycopg://docdock:docdock@db:5432/docdock
       USE_DATABASE: "true"
       ENABLE_RAW_TRACE_TEXT: "false"
     ports:

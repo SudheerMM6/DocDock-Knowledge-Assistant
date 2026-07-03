@@ -20,11 +20,11 @@ from app.schemas import HealthResponse
 configure_logging()
 
 app = FastAPI(
-    title="PlayerSupport AI Copilot",
+    title="DocDock Knowledge Assistant",
     version=settings.app_version,
     description=(
-        "Production-style local AI support platform with grounded RAG, escalation, "
-        "evaluation, and observability."
+        "Production-style local assistant for synthetic clinic documents with grounded RAG, "
+        "evaluation, observability, and human handoff."
     ),
 )
 

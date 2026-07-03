@@ -57,7 +57,7 @@ def _jsonable(value: object) -> object:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="PlayerSupport AI Copilot local operations")
+    parser = argparse.ArgumentParser(description="DocDock Knowledge Assistant local operations")
     subcommands = parser.add_subparsers(dest="command", required=True)
 
     seed = subcommands.add_parser("seed", help="Load sample support documents into the local index")

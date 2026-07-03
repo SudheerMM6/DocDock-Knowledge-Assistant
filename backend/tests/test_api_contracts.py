@@ -217,5 +217,5 @@ def test_prometheus_metrics_contract() -> None:
     seed()
     response = client.get("/api/metrics/prometheus")
     assert response.status_code == 200
-    assert "playersupport_documents 5" in response.text
-    assert "playersupport_chunks" in response.text
+    assert "docdock_documents 5" in response.text
+    assert "docdock_chunks" in response.text
