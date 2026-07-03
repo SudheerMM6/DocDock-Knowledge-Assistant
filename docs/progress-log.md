@@ -410,3 +410,48 @@ commands and observed results, not projected metrics.
   status rendered as resolved.
 - Rollback: remove the responsive `min-width`, wrapping, and mobile flex rules.
 - Commit readiness: ready.
+
+## 2026-07-03 - Final and Fresh-Clone Audit
+
+- Goal: prove the finished keyless MVP from both the working tree and a fresh local clone before
+  reporting it ready for review.
+- Working-tree checks:
+  - Backend suite - passed, 46 tests.
+  - Ruff - passed.
+  - Mini and golden evaluations - passed with zero case failures.
+  - Golden drift gate - passed with zero regressions.
+  - Frontend production build - passed.
+  - Frontend built-bundle test - passed, 1 test.
+  - Repository safety audit - passed across 143 tracked files and 135 scanned text files.
+  - Full project verifier - passed, including compilation, seeding, golden eval, drift, ablation,
+    frontend configuration, wording, and repository audit.
+  - `git diff --check` - passed.
+- One final-audit wrapper invocation incorrectly supplied evaluation file paths to a CLI that
+  accepts the names `mini` and `golden`. All three commands rejected the invalid arguments as
+  designed. They were rerun with the documented CLI contract and passed.
+- Fresh-clone checks:
+  - Cloned the current local branch into an isolated temporary directory.
+  - Installed only the existing backend requirements into a temporary virtual environment.
+  - `npm ci` installed the lockfile-defined frontend tree and reported zero vulnerabilities.
+  - Backend suite - passed, 46 tests; Ruff - passed.
+  - Mini eval - passed with zero failures.
+  - Frontend build and built-bundle test - passed.
+  - Repository audit and full project verifier - passed.
+  - Fresh clone ended with a clean Git status.
+- Rendered workflow checks used local API and frontend servers: supported grounded answer,
+  inline citations, exact fallback, prompt-injection escalation, handoff draft, review, resolve,
+  clean console, and 390-pixel no-overflow behavior all passed.
+- Environment limitations:
+  - Docker is not installed, so Compose configuration and container startup were not run.
+  - No dedicated `gitleaks` binary or standalone YAML linter is installed; the checked-in
+    standard-library safety audit and manual workflow review were used instead.
+  - The in-app Browser DOM snapshot API was unavailable and bundled Playwright had no Chromium
+    binary. Existing local Chrome in an isolated headless context completed rendered QA without
+    installing a browser dependency.
+- Scope limitations remain explicit: production authentication, durable handoff/tool storage,
+  OCR, hosted deployment, and external-model comparisons are deferred.
+- Safety result: no committed secret, real `.env`, token, personal contact data, healthcare data,
+  fake production metric, or fake evaluation result was found by the repository audit.
+- Git result: local branch only; no remote is configured and no push or deployment was attempted.
+- Rollback: this checkpoint changes documentation only; revert it without affecting runtime.
+- Commit readiness: ready after the final documentation-only checks.

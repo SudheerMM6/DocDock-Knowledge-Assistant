@@ -19,10 +19,10 @@
 
 ## Final Audit
 
-- [ ] Run complete backend, frontend, eval, verifier, audit, and Git checks.
-- [ ] Run local API/UI workflow smoke.
-- [ ] Attempt a temporary fresh-clone audit.
-- [ ] Record final limitations and clean status.
+- [x] Run complete backend, frontend, eval, verifier, audit, and Git checks.
+- [x] Run local API/UI workflow smoke.
+- [x] Attempt a temporary fresh-clone audit.
+- [x] Record final limitations and clean status.
 
 ## Deferred
 
