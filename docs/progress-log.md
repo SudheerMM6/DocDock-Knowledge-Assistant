@@ -123,3 +123,28 @@ commands and observed results, not projected metrics.
   detection is process-local in no-database mode.
 - Rollback: restore direct UTF-8 decoding in the endpoint and remove the focused test module.
 - Commit readiness: ready.
+
+## 2026-07-03 — Deterministic RAG Core
+
+- Goal: make chunk and embedding behavior stable, inspectable, and citation-aware.
+- Files changed by behavior: section-aware chunker, in-memory index state, local embedding
+  provider, dense/BM25/rerank imports, retrieved-chunk schema, hybrid response mapping, RAG tests,
+  and golden source references.
+- Behavior added: deterministic document/chunk IDs, preserved section headings and chunk indexes,
+  explicit local provider/model/dimension metadata, and additive retrieval response fields.
+- Tests added: embedding stability, provider version, heading/index preservation, bounded overlap,
+  stable seeded IDs, and exposed chunk metadata.
+- Initial checks: focused tests and full 36-test suite passed; drift failed because the golden set
+  still referenced pre-section chunk numbers. A moved tokenizer import also broke collection
+  through the reranker on the next run.
+- Final checks:
+  - Full backend suite — passed, 36 tests.
+  - Golden drift — passed with zero failures.
+  - Ruff — passed.
+  - `git diff --check` — passed.
+- Limitations: database hydration uses defaults for the new additive chunk fields; complete
+  persistence is deferred because the required MVP path is in-memory and keyless.
+- Rollback: restore the word-window chunk list and hashing helper in `dense_retriever.py`, then
+  restore the earlier golden chunk references.
+- Commit readiness: ready. The ten behavior/test files are committed separately from this
+  progress entry to honor the diff-size boundary.
