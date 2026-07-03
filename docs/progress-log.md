@@ -1,0 +1,66 @@
+# Progress Log
+
+This log records DocDock Knowledge Assistant implementation checkpoints. It contains executed
+commands and observed results, not projected metrics.
+
+## 2026-07-03 — Preflight Started
+
+- Phase: A — make the repository safe and committable.
+- Git state: repository initialized on `master`, no `HEAD`, no remotes, and all project files
+  untracked.
+- Existing architecture: FastAPI backend, React/Vite/TypeScript frontend, deterministic local
+  retrieval and generation, PostgreSQL/pgvector support, evaluation CLI, trace APIs, Docker
+  Compose, and GitHub Actions workflow.
+- Existing checks: `pytest`, Ruff, frontend TypeScript/Vite build, evaluation CLI, drift CLI,
+  and `scripts/verify_project.py`.
+- Known failures: the verifier wording scan treats a two-letter career-document abbreviation as
+  an unbounded substring and matches dependency integrity hashes and `riscv64` names in
+  `frontend/package-lock.json`.
+- Missing check: the frontend has no test script or test framework configured.
+- Safety state: only `.env.example` is expected to be tracked; external model and observability
+  credentials remain optional and blank.
+- Command failure: the first combined PowerShell safety scan did not execute because nested
+  quote characters made the command invalid. It made no changes and will be rerun with
+  shell-safe patterns.
+- Scope: keyless MVP preflight; no product feature behavior changed.
+- Next: rerun safety scans, fix the verifier matcher narrowly, run baseline checks, create the
+  safe initial documentation commit, and move implementation to `docdock-flagship-mvp`.
+
+## 2026-07-03 — Preflight Check Results
+
+- `python scripts/verify_project.py`: passed after changing the short banned-wording token to a
+  standalone-token match. The verifier still scans `frontend/package-lock.json`; its classifier
+  self-check confirms known integrity and `riscv64` examples remain allowed.
+- System-Python `python -m pytest`: not run successfully because `C:\Python313\python.exe` does
+  not have pytest installed.
+- System-Python `python -m ruff check .`: not run successfully because the same interpreter
+  does not have Ruff installed.
+- First frontend build command: failed because it was accidentally invoked from `backend/`,
+  where no `package.json` exists. This is a command-location error, not a frontend build result.
+- Existing local dependencies were discovered under `.deps/` and `frontend/node_modules/`; the
+  checks will be rerun from the correct locations without installing packages.
+
+## 2026-07-03 — Phase A Baseline Checkpoint
+
+- Phase completed: documentation and repository-safety baseline is ready to commit.
+- Files changed by area: agent protocol and plan, failure/progress records, and `.gitignore`.
+- Commands run:
+  - `python scripts/verify_project.py` — passed.
+  - Backend pytest through the bundled Python with existing `.deps/python` on `PYTHONPATH` —
+    passed, 23 tests with two FastAPI lifespan deprecation warnings.
+  - `.deps/python/bin/ruff.exe check backend` — passed.
+  - `npm --prefix frontend run build` — passed.
+  - `git diff --check` — passed, with the known limitation that all files were still untracked.
+  - Shell-safe repository scan — no likely secrets; only `.env.example` exists.
+- Failed/skipped details:
+  - The first local-dependency rerun assumed `.deps/python/python.exe` existed; it does not.
+    The successful rerun used the bundled Python plus the existing dependency directory.
+  - No frontend test script exists yet.
+  - No dedicated secret scanner is installed; a bounded repository scan was used.
+- Data review: reserved `example.com` addresses and synthetic account/order tokens appear only
+  in redaction tests and the current evaluation fixture. They are synthetic test values, not
+  personal data, and will be replaced or reclassified during the clinic-corpus migration.
+- Safety: no `.env` file, key, token, real healthcare record, or real contact data was found.
+- Scope: Phase A/keyless MVP; no product runtime behavior changed in the baseline commit.
+- Next phase: create `HEAD`, switch to `docdock-flagship-mvp`, commit the narrow verifier fix,
+  then migrate the runtime corpus and product identity in tested slices.
