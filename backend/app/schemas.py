@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field
 SearchStrategy = Literal["dense", "sparse", "hybrid", "hybrid_rerank"]
 Route = Literal["answered", "fallback", "escalated"]
 TicketStatus = Literal["open", "in_progress", "resolved", "closed"]
+HandoffStatus = Literal["open", "reviewed", "resolved"]
 Rating = Literal["up", "down"]
 IssueCategory = Literal[
     "wrong_answer",
@@ -112,6 +113,7 @@ class ChatResponse(BaseModel):
     confidence: float
     route: Route
     ticket_id: str | None = None
+    handoff_id: str | None = None
     classifications: Classifications
     retrieved_chunks: list[RetrievedChunk]
     prompt_versions: dict[str, str]
@@ -125,6 +127,41 @@ class AgentToolCall(BaseModel):
     tool_name: str
     redacted_arguments: dict[str, Any]
     outcome: str
+    created_at: datetime
+
+
+class HandoffRequest(BaseModel):
+    id: str
+    status: HandoffStatus
+    summary: str
+    reason: str
+    intent: str
+    confidence: float
+    trace_id: str
+    retrieved_sources: list[str]
+    draft_response: str
+    created_at: datetime
+    updated_at: datetime
+
+
+class HandoffListResponse(BaseModel):
+    handoffs: list[HandoffRequest]
+
+
+class HandoffUpdateRequest(BaseModel):
+    status: HandoffStatus
+    reviewer_note: str | None = None
+
+
+class HandoffResponse(BaseModel):
+    handoff: HandoffRequest
+
+
+class AuditEvent(BaseModel):
+    id: str
+    handoff_id: str
+    trace_id: str
+    action: str
     created_at: datetime
 
 

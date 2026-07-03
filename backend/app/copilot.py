@@ -3,6 +3,7 @@ from __future__ import annotations
 import time
 from datetime import UTC, datetime
 
+from app.agent.tools import record_tool_call
 from app.classifiers.intent import PROMPT_VERSION as INTENT_PROMPT_VERSION
 from app.classifiers.intent import classify_intent
 from app.classifiers.sentiment_urgency import classify_sentiment_urgency
@@ -18,6 +19,7 @@ from app.db.repository import (
     persist_message,
     persist_trace_event,
 )
+from app.handoff.service import create_handoff
 from app.observability.cost import estimate_cost, estimate_tokens
 from app.rag.citations import citation_list
 from app.rag.confidence import score_confidence
@@ -76,10 +78,22 @@ def run_chat(request: ChatRequest) -> ChatResponse:
     trace = trace_payload(request.message, route="chat")
     classifications = classify_message(request.message)
     injection_signals = detect_prompt_injection(request.message)
+    record_tool_call(
+        "classify_user_intent",
+        {"message": request.message, "intent": classifications.intent},
+        str(trace["trace_id"]),
+        "classified",
+    )
     search_response = run_search(
         SearchRequest(query=request.message, top_k=request.top_k, strategy="hybrid_rerank")
     )
     chunks = search_response.results
+    record_tool_call(
+        "search_uploaded_documents",
+        {"query": request.message, "result_count": len(chunks)},
+        str(trace["trace_id"]),
+        "searched",
+    )
     conflict_reasons = detect_source_conflicts(chunks)
     confidence = score_confidence(chunks, conflict_reasons)
     must_escalate = bool(injection_signals) or should_escalate(
@@ -94,6 +108,7 @@ def run_chat(request: ChatRequest) -> ChatResponse:
     route = "answered"
     fallback_reason = None
     ticket_id = None
+    handoff_id = None
 
     if answer == FALLBACK_ANSWER:
         route = "fallback"
@@ -119,6 +134,15 @@ def run_chat(request: ChatRequest) -> ChatResponse:
             chunks=chunks,
         )
         ticket_id = ticket.id
+        handoff = create_handoff(
+            summary=ticket.summary,
+            reason=fallback_reason or "routing_criteria_met",
+            classifications=classifications,
+            confidence=confidence,
+            trace_id=str(trace["trace_id"]),
+            chunks=chunks,
+        )
+        handoff_id = handoff.id
 
     APP_STATE.chat_count += 1
     if route == "fallback":
@@ -158,6 +182,7 @@ def run_chat(request: ChatRequest) -> ChatResponse:
         confidence=confidence,
         route=route,
         ticket_id=ticket_id,
+        handoff_id=handoff_id,
         classifications=classifications,
         retrieved_chunks=chunks,
         prompt_versions=prompt_versions(),

@@ -3,7 +3,7 @@ import time
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import chat, documents, evals, feedback, metrics, search, tickets, traces
+from app.api import chat, documents, evals, feedback, handoffs, metrics, search, tickets, traces
 from app.core.config import settings
 from app.core.logging import configure_logging
 from app.core.state import APP_STATE
@@ -40,6 +40,7 @@ app.include_router(documents.router)
 app.include_router(search.router)
 app.include_router(chat.router)
 app.include_router(tickets.router)
+app.include_router(handoffs.router)
 app.include_router(feedback.router)
 app.include_router(evals.router)
 app.include_router(metrics.router)

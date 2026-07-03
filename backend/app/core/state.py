@@ -4,7 +4,14 @@ import hashlib
 from datetime import UTC, datetime
 from uuid import uuid4
 
-from app.schemas import AgentToolCall, FeedbackRecord, SourceMetadata, Ticket
+from app.schemas import (
+    AgentToolCall,
+    AuditEvent,
+    FeedbackRecord,
+    HandoffRequest,
+    SourceMetadata,
+    Ticket,
+)
 
 
 def make_id(prefix: str) -> str:
@@ -20,6 +27,8 @@ class AppState:
         self.eval_runs: list[dict] = []
         self.traces: list[dict] = []
         self.agent_tool_calls: list[AgentToolCall] = []
+        self.handoffs: dict[str, HandoffRequest] = {}
+        self.audit_events: list[AuditEvent] = []
         self.search_count = 0
         self.search_success_count = 0
         self.chat_count = 0

@@ -205,3 +205,24 @@ commands and observed results, not projected metrics.
 - Limitations: this ticket defines and audits tools but does not yet execute the handoff workflow.
 - Rollback: remove `app/agent`, its schema/state collection, and focused tests.
 - Commit readiness: ready.
+
+## 2026-07-03 — Human Handoff Workflow
+
+- Goal: connect risky chat routing to a bounded, reviewable human handoff without external sends.
+- Files changed: handoff service/API, chat integration, in-memory state/schemas, FastAPI router,
+  integration tests, and this log.
+- Behavior added: redacted handoff summaries, retrieved-source linkage, unsent deterministic
+  drafts, audit events, all seven controlled tool records, list/filter API, and strict
+  `open → reviewed → resolved` transitions.
+- Compatibility: existing ticket creation and ticket APIs remain available; chat adds an optional
+  `handoff_id`.
+- Tests:
+  - Risky question creates handoff, audit event, and all expected tool-call records — passed.
+  - Invalid direct resolution returns 409; ordered review/resolution succeeds — passed.
+  - Open-status filtering — passed.
+  - Full backend suite — passed, 46 tests.
+  - Golden drift — passed with zero failures.
+  - Ruff — passed.
+- Limitations: handoffs are in-memory in required keyless mode and are not sent externally.
+- Rollback: remove the handoff router/service and optional chat field; ticket behavior remains.
+- Commit readiness: ready.
