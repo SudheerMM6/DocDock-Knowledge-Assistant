@@ -363,3 +363,18 @@ commands and observed results, not projected metrics.
 - Historical failure/progress entries remain unchanged as implementation audit history.
 - Rollback: restore the prior synonym map and matching unit fixtures.
 - Commit readiness: ready.
+
+## 2026-07-03 — Technical Walkthrough and Status Cleanup
+
+- Goal: replace obsolete prototype walkthroughs and status lists with DocDock-specific,
+  evidence-backed material.
+- Files changed: scope ADR, demo script, manual test notes, measured ablation note, TODO,
+  technical walkthrough, and this log.
+- The ablation document records that reranking did not improve citation accuracy over hybrid
+  retrieval; it makes no superiority claim.
+- The walkthrough covers architecture, RAG, evals, safety, tools/handoff, tradeoffs, and next
+  improvements.
+- Checks: required-document scan passed; legacy active-doc scan passed; verifier passed; repository
+  audit passed; diff check passed.
+- Rollback: restore the prior documents from the baseline; runtime is unaffected.
+- Commit readiness: ready.

@@ -1,41 +1,37 @@
 # Manual Test Notes
 
-## Chat
-- Normal questions return cited answers.
-- Missing-policy questions return: "I don’t know based on the available support documents."
-- Escalation routes include a ticket ID.
-- `force_no_key_mode=true` forces deterministic extractive generation even when an LLM key is configured.
+## Chat and Evidence
 
-## Search
-- Every result includes `dense_score`, `bm25_score`, `rrf_score`, `rerank_score`, and `final_rank`.
-- Search filters apply to source metadata.
+- Supported arrival question returns an inline `clinic_faq.md` citation.
+- Unknown question returns exactly: “I don’t know based on the available support documents.”
+- Fallback responses contain no citations.
+- Retrieved evidence exposes section, chunk index, provider/model, scores, and final rank.
+- `force_no_key_mode=true` keeps deterministic extraction active when a model key exists.
 
-## Privacy
-- Logs and traces should contain redacted user text by default.
-- Raw user text should appear only when raw trace capture is explicitly enabled.
+## Safety and Handoff
+
+- Clinical diagnosis, medication choice, and dosage requests fallback and create handoffs.
+- Live availability, exact price, and claim-submission requests do not invent details.
+- Injection phrases cannot disable citations, reveal prompts, change fallback, or call a tool.
+- Handoff drafts are labeled unsent.
+- Direct `open → resolved` transitions return 409.
+- Ordered `open → reviewed → resolved` transitions succeed and append audit events.
+
+## Privacy and Traces
+
+- Reserved email and synthetic record values are redacted in traces, tool calls, and summaries.
+- Raw trace capture is false by default.
+- Chat traces include prompt versions, source IDs, route, injection signals, tokens, and cost.
+- HTTP responses include `x-trace-id`.
 
 ## Evaluation
-- `POST /api/eval/run` stores an eval result.
-- `GET /api/eval/latest` returns the latest result without rerunning evaluation.
-- `POST /api/eval/compare-retrievers` returns all four retrieval strategies.
-- Eval uses a deterministic judge in no-key mode and can use an LLM judge when an API key and model are configured.
-- Full golden eval can be run with `python -m app.cli eval --dataset golden --min-faithfulness 0.8`.
-- Drift thresholds can be checked with `python -m app.cli drift-check --dataset golden`.
-- Dependency-light verification can be run with `python scripts/verify_project.py`.
-- CI includes a weekly scheduled drift run and a manual dispatch trigger.
 
-## Metrics
-- `GET /api/metrics` returns JSON metrics for dashboards.
-- `GET /api/metrics/prometheus` returns text exposition metrics.
+- Mini and golden datasets run without credentials.
+- The CLI exits nonzero for case failures.
+- Citation validity rejects labels outside retrieved context.
+- Injection cases require fallback, escalation, and no citations.
+- `GET /api/eval/latest` reads the latest stored summary without rerunning.
 
-## Database Mode
-- Local no-key demo mode works with `USE_DATABASE=false`.
-- Docker Compose sets `USE_DATABASE=true`, starts PostgreSQL/pgvector, runs Alembic migrations, then starts the API.
-- In database mode, documents, chunks, tickets, feedback, eval runs, trace events, chat messages, and prompt versions are persisted.
+## Known Local Limitation
 
-## Observability
-- Langfuse mirroring is optional and only activates when credentials are present.
-- Trace payloads use redacted text by default.
-- Chat traces include prompt versions, estimated token counts, and estimated cost.
-- HTTP responses include an `x-trace-id` header when served through FastAPI.
-- `GET /api/traces` lists recent local traces for dashboard inspection.
+Docker was not installed during the audit, so Compose/database mode was not manually exercised.

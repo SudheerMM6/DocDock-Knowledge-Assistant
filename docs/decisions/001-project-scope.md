@@ -1,14 +1,19 @@
 # Decision 001: Project Scope
 
 ## Context
-PlayerSupport AI Copilot is a production-style local project focused on AI support workflows. The core system must answer player support questions from source documents, cite evidence, detect when it should not answer, escalate uncertain cases, evaluate quality, and expose observability.
+DocDock Knowledge Assistant is one production-style local project for synthetic clinic document
+workflows. It must answer from retrieved evidence, cite sources, detect when it should not answer,
+escalate uncertain or risky cases, evaluate quality, and expose safe observability.
 
 ## Decision
-The project focuses on hybrid RAG, evaluation, and observability rather than a broad CRM feature set.
+The project focuses on keyless RAG, evaluation, controlled tools, observability, and human handoff
+rather than a broad clinic-management or medical-record feature set.
 
 The RAG stack includes query rewriting, dense retrieval, true BM25 sparse retrieval, reciprocal-rank fusion, reranking, citations, confidence scoring, and fallback behavior. This avoids the common weak pattern of embedding documents once and retrieving by vector similarity only.
 
-The evaluation stack includes a golden set, deterministic checks, ablation comparison, and an LLM-as-judge extension point. The observability stack records traces, latency, cost, prompt versions, retrieval context, and outcomes.
+The evaluation stack includes a golden set, deterministic checks, ablation comparison, and an
+optional model-judge extension point. The observability stack records redacted traces, latency,
+cost estimates, prompt versions, retrieval context, tool calls, and outcomes.
 
 ## References
 - JobsByCulture RAG architecture guide: https://jobsbyculture.com/blog/rag-architecture-guide-2026
@@ -16,4 +21,5 @@ The evaluation stack includes a golden set, deterministic checks, ablation compa
 - Langfuse SDK/OpenTelemetry overview: https://langfuse.com/docs/observability/sdk/overview
 
 ## Consequences
-The platform has fewer customer-service workflow features than a full helpdesk, but the AI system quality loop is much deeper. This matches the technical objective of demonstrating grounded support automation.
+The application does not manage medical records, appointments, prescriptions, payments, or
+external messages. Those exclusions keep the quality and safety loop inspectable and buildable.
