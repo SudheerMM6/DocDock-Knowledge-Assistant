@@ -5,8 +5,9 @@ documents. It demonstrates deterministic document ingestion, grounded retrieval,
 citations, weak-evidence fallback, prompt-injection resistance, redacted traces, keyless
 evaluation, controlled tools, and human handoff.
 
-> **Synthetic-system disclaimer:** This is a synthetic portfolio/demo system. It is not real
-> clinic software, not medical advice, and not suitable for real patient decision-making.
+> **Synthetic-system disclaimer**
+>
+> This is a synthetic portfolio/demo system. It is not real clinic software, not medical advice, and not suitable for real patient decision-making.
 > DemoCare Clinic and every included policy, workflow, question, and identifier are fictional.
 
 ## What Is Implemented

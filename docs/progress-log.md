@@ -311,3 +311,20 @@ commands and observed results, not projected metrics.
 - Rollback: restore the prior README and remove the three new design documents; runtime is
   unaffected.
 - Commit readiness: ready.
+
+## 2026-07-03 — Agent, Eval, Observability, Security, and Deployment Docs
+
+- Goal: document operational boundaries and verification methods without implying hosted or
+  clinical use.
+- Files changed: five focused technical documents and this log.
+- Coverage: tool allowlist, handoff states, deterministic eval methodology, trace privacy,
+  metrics meaning, data/secrets rules, known limitations, local setup, and optional deployment
+  prerequisites.
+- Claims: Docker, hosted exporters, hosted deployment, production auth, and compliance are
+  explicitly unverified or unimplemented.
+- Initial check: the exact disclaimer scan failed because Markdown wrapping split the required
+  sentence across two quoted lines. The README now renders the exact sentence on one line.
+- Final checks: verifier passed, documentation wording scan passed, exact disclaimer scan passed,
+  and diff check passed.
+- Rollback: remove the five documents; no runtime behavior is affected.
+- Commit readiness: ready.
