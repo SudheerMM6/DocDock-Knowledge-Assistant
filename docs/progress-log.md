@@ -579,3 +579,51 @@ commands and observed results, not projected metrics.
   general semantic product-intent model.
 - Rollback: remove the product-orientation filter and restore the previous query-rewrite version.
 - Commit readiness: ready.
+
+## 2026-07-03 - Demo Clarity and Debug Disclosure
+
+- Goal: make the first-run demo understandable to non-engineers while preserving citations,
+  exact fallback behavior, evidence inspection, traceability, evaluations, and human handoff.
+- Files changed: chat workspace component, shared styles, frontend bundle/disclosure tests, exact
+  product-question API phrasing coverage, and this report.
+- Behavior added:
+  - First-run synthetic-system guidance and four clickable example questions.
+  - Empty question state with a disabled submit action, clearer loading/error copy, and a more
+    readable answer surface.
+  - Friendly route labels and an explicit unsent human-review note.
+  - A no-citation explanation for weak-evidence fallback instead of an empty citations section.
+  - Trace, ticket, handoff, and confidence data inside collapsed Advanced details.
+  - Retrieved Evidence retained inside a collapsed debug disclosure.
+- Tests added or updated:
+  - The exact "What's DocDock?" phrasing joins the cited product-question API contract.
+  - The production-bundle test covers first-run copy, examples, no-citation copy, and debug labels.
+  - A source-structure test verifies engineering identifiers stay inside a closed-by-default
+    disclosure and evidence uses a separate debug disclosure.
+- Rendered browser verification:
+  - Page identity, first-run heading, four examples, empty input, disabled submit, and default
+    collapsed evidence passed.
+  - Clicking the About DocDock example populated the input and produced a grounded answer with
+    only `about_docdock.md#chunk-2`.
+  - Advanced details was hidden by default, opened on request, and exposed Confidence and Trace
+    ID.
+  - An unsupported tournament question produced the exact fallback, zero citation items, the
+    no-citation explanation, and the friendly human-review note.
+  - Default viewport reported no horizontal overflow; console error/warning checks were empty.
+- Browser limitations:
+  - The in-app semantic snapshot API was unavailable.
+  - Screenshot capture tiled the rendered viewport; visual inspection used a single repeated tile
+    plus targeted DOM state checks.
+  - The requested mobile viewport override did not alter the page-reported viewport, so a distinct
+    mobile screenshot is not claimed. Existing responsive CSS remains covered by TypeScript/Vite
+    compilation and prior mobile QA.
+- Complete checks:
+  - Backend suite - passed, 47 tests.
+  - Ruff - passed.
+  - Mini and golden evaluations - passed with zero failures.
+  - Golden drift - passed with zero regressions and `0.9592` faithfulness.
+  - Frontend build - passed; frontend tests - passed, 2 tests.
+  - Full verifier, repository safety audit, and `git diff --check` - passed.
+- Known limitation: reopening a new response preserves the user's current native disclosure
+  state; the initial/default state remains collapsed.
+- Rollback: restore the prior chat component/styles/tests; source-backed answer behavior remains.
+- Commit readiness: ready after final documentation-only checks.

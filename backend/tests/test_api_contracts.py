@@ -43,6 +43,7 @@ def test_chat_answers_product_questions_from_cited_demo_source() -> None:
     seed()
     for question in (
         "What is DocDock Knowledge Assistant?",
+        "What's DocDock?",
         "What does this app do?",
     ):
         response = client.post("/api/chat", json={"message": question})
