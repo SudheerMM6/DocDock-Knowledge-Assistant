@@ -455,3 +455,48 @@ commands and observed results, not projected metrics.
 - Git result: local branch only; no remote is configured and no push or deployment was attempted.
 - Rollback: this checkpoint changes documentation only; revert it without affecting runtime.
 - Commit readiness: ready after the final documentation-only checks.
+
+## 2026-07-03 - Completion Revalidation
+
+- Goal: re-audit the finished repository against the complete keyless MVP objective using the
+  current worktree as authoritative evidence.
+- Repository evidence:
+  - Branch `docdock-flagship-mvp` contained 25 incremental commits and had a clean status.
+  - No Git remote was configured; no push, deployment, account, or GitHub setting change occurred.
+  - Required corpus, ingestion, RAG, chat, trace, eval, tool, handoff, UI, CI, safety-audit, and
+    technical-documentation areas were present.
+- Complete gate results:
+  - Pytest collection found 46 tests across ingestion, RAG, API contracts, privacy/retrieval,
+    evaluation, tool-registry, and handoff workflows.
+  - Backend tests passed, 46 tests; Ruff passed.
+  - Mini and golden evaluations passed with zero case failures.
+  - Golden drift passed with zero regressions.
+  - Frontend TypeScript/Vite production build passed.
+  - Frontend built-bundle test passed, 1 test.
+  - Full project verifier and repository safety audit passed.
+  - Repository audit scanned 143 tracked files and 135 text files with zero failures.
+  - `git diff --check` passed.
+- Live-process evidence:
+  - Uvicorn and Vite started with the documented local commands.
+  - API health and frontend root returned HTTP 200.
+  - A supported arrival question returned route `answered`, two citations, and both citations
+    appeared inline in the answer.
+  - Unsupported live-availability and prompt-injection questions returned the exact fallback.
+  - The injection response used route `escalated`, returned zero citations, and created a handoff.
+  - A live trace kept raw capture disabled, redacted a reserved example email and synthetic record
+    token, included retrieved chunk IDs, and included support-answer, query-rewrite, and
+    intent-classifier prompt versions.
+  - Both local servers were shut down after the smoke test.
+- Audit-wrapper notes:
+  - Two PowerShell commands containing the fallback's typographic apostrophe failed to parse
+    before making requests. A Python HTTP check compared the response with the runtime constant
+    and passed exactly.
+  - An initial Python one-liner also failed PowerShell parsing because of nested quoting; the
+    corrected wrapper ran successfully. These were audit-command issues, not product failures.
+- No runtime, dependency, schema, corpus, evaluation, or application configuration change was
+  needed.
+- Known limitations remain unchanged: Docker/Compose is unverified in this environment,
+  handoffs are in-memory without optional database mode, production authorization is not
+  implemented, and hosted/external providers are optional and untested.
+- Rollback: remove this documentation-only revalidation entry; runtime is unaffected.
+- Commit readiness: ready after documentation, safety-audit, and Git checks.
