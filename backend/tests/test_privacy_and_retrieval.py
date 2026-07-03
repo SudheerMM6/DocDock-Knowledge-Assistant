@@ -31,7 +31,7 @@ def test_conflict_detection_flags_non_canonical_source() -> None:
         citation="old.md#chunk-1",
         metadata=SourceMetadata(
             source_owner="support-ops",
-            source_type="refund",
+            source_type="appointment_policy",
             version="v0",
             effective_date="2025-01-01",
             is_canonical=False,
@@ -51,8 +51,8 @@ def test_cost_helpers_are_deterministic_for_no_key_mode() -> None:
 
 def test_heuristic_judge_scores_grounded_answer() -> None:
     result = heuristic_judge(
-        "Refunds require receipt verification.",
-        ["Refunds require receipt verification."],
+        "Late arrivals may require administrative rescheduling.",
+        ["Late arrivals may require administrative rescheduling."],
     )
     assert result["faithfulness"] > 0
     assert result["judge_note"] == "heuristic"
@@ -82,14 +82,20 @@ def test_generate_answer_force_no_key_uses_extractive_path() -> None:
     chunk = RetrievedChunk(
         chunk_id="chunk_1",
         document_id="doc_1",
-        text="Refunds require receipt verification before approval.",
-        citation="refund_policy.md#chunk-1",
+        text="Appointments require administrative check-in before the visit.",
+        citation="appointment_policy.md#chunk-1",
         metadata=SourceMetadata(),
         bm25_score=1.0,
         rerank_score=1.0,
         final_rank=1,
     )
-    answer = generate_answer("Can I get a refund?", [chunk], 0.9, force_no_key_mode=True)
+    answer = generate_answer(
+        "Does an appointment require check-in?",
+        [chunk],
+        0.9,
+        force_no_key_mode=True,
+    )
     assert answer == (
-        "Refunds require receipt verification before approval. [refund_policy.md#chunk-1]"
+        "Appointments require administrative check-in before the visit. "
+        "[appointment_policy.md#chunk-1]"
     )

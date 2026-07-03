@@ -351,3 +351,15 @@ commands and observed results, not projected metrics.
   commands were reviewed, but no standalone YAML linter is configured.
 - Rollback: remove the audit invocation and script; existing verifier behavior remains.
 - Commit readiness: ready.
+
+## 2026-07-03 — Clinic Query Rewrite Cleanup
+
+- Goal: remove the last player-commerce aliases from active retrieval behavior.
+- Files changed: deterministic query rewrite map, retrieval/generator unit fixtures, and this log.
+- Behavior: appointment, arrival, refill, insurance, payment, and handoff terms now expand into
+  clinic-document vocabulary.
+- Checks: backend suite passed with 46 tests; golden drift passed with zero failures; Ruff passed;
+  backend app/test legacy-term scan passed with no matches.
+- Historical failure/progress entries remain unchanged as implementation audit history.
+- Rollback: restore the prior synonym map and matching unit fixtures.
+- Commit readiness: ready.

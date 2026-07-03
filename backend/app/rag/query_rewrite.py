@@ -1,12 +1,12 @@
 PROMPT_VERSION = "query_rewrite_v1"
 
 SYNONYMS = {
-    "refund": ["refund", "return", "money back"],
-    "locked": ["locked", "login", "access"],
-    "billing": ["billing", "payment", "charge"],
-    "money back": ["refund", "money back", "guarantee"],
-    "gems": ["gems", "currency", "coins"],
-    "ban": ["ban", "suspension", "appeal"],
+    "appointment": ["appointment", "schedule", "visit"],
+    "arrive": ["arrival", "check-in", "late"],
+    "refill": ["refill", "renewal", "prescription"],
+    "insurance": ["insurance", "coverage", "plan"],
+    "payment": ["payment", "balance", "cost"],
+    "human review": ["handoff", "review", "administrator"],
 }
 
 
